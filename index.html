@@ -10,53 +10,69 @@
 * {
   box-sizing: border-box;
 }
+
 body {
   margin: 0;
   background: #080e1b;
   color: #f4f0e6;
   font-family: Arial, sans-serif;
 }
+
 header {
   padding: 22px 16px;
   text-align: center;
   border-bottom: 1px solid #b99750;
 }
+
 .logo {
   color: #d7b568;
   font-size: 34px;
   font-weight: bold;
   letter-spacing: 3px;
 }
+
 .logo span {
   color: white;
 }
+
 .tagline {
   color: #aaa;
   margin-top: 8px;
   font-size: 13px;
 }
+
 .hero {
   text-align: center;
   padding: 65px 18px 45px;
   background: linear-gradient(180deg,#17243a,#080e1b);
 }
+
 .hero h1 {
   font-size: 30px;
   line-height: 1.2;
   margin: 0 0 14px;
 }
+
 .hero h1 span {
   color: #d7b568;
 }
+
 .hero p {
   color: #b9bdc8;
   line-height: 1.6;
 }
-.search {
-  display: flex;
+
+.search-area {
   max-width: 550px;
   margin: 28px auto 0;
+  position: relative;
 }
+
+.search {
+  display: flex;
+  width: 100%;
+}
+
 .search input {
   flex: 1;
   min-width: 0;
@@ -66,7 +82,13 @@ header {
   background: #101a2b;
   color: white;
   font-size: 15px;
+  outline: none;
 }
+
+.search input:focus {
+  border-color: #e2c477;
+}
+
 .search button {
   border: 0;
   background: #c6a45e;
@@ -75,21 +97,76 @@ header {
   border-radius: 0 8px 8px 0;
   font-weight: bold;
 }
+
+#searchResults {
+  display: none;
+  text-align: left;
+  background: #111c2e;
+  border: 1px solid #b99750;
+  border-radius: 8px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.result-label {
+  color: #d7b568;
+  font-size: 11px;
+  padding: 12px 14px 5px;
+  letter-spacing: 1px;
+}
+
+.result-item {
+  padding: 13px 14px;
+  border-top: 1px solid #29364a;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.result-item:active {
+  background: #1c2a40;
+}
+
+.result-title {
+  color: #dce0e8;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.result-price {
+  color: #d7b568;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.no-results {
+  padding: 14px;
+  color: #aaa;
+  font-size: 13px;
+  text-align: center;
+}
+
 section {
   padding: 30px 18px;
   max-width: 900px;
   margin: auto;
 }
+
 h2 {
   color: #d7b568;
   font-size: 21px;
   margin-bottom: 20px;
 }
+
 .categories {
   display: grid;
   grid-template-columns: repeat(2,1fr);
   gap: 12px;
 }
+
 .category {
   background: #111c2e;
   border: 1px solid #29364a;
@@ -98,10 +175,12 @@ h2 {
   text-align: center;
   color: #eee;
 }
+
 .questions {
   display: grid;
   gap: 12px;
 }
+
 .question {
   background: #111c2e;
   border: 1px solid #29364a;
@@ -109,17 +188,21 @@ h2 {
   padding: 17px;
   cursor: pointer;
 }
+
 .question:active {
   border-color: #d7b568;
 }
+
 .question p {
   margin: 0 0 12px;
   line-height: 1.4;
 }
+
 .price {
   color: #d7b568;
   font-weight: bold;
 }
+
 #answerBox {
   display: none;
   background: #111c2e;
@@ -129,14 +212,17 @@ h2 {
   margin-top: 25px;
   line-height: 1.7;
 }
+
 #answerBox h3 {
   color: #d7b568;
   line-height: 1.4;
 }
+
 #answerText {
   white-space: pre-line;
   color: #e0e2e8;
 }
+
 .backButton {
   background: #c6a45e;
   color: #111827;
@@ -147,13 +233,7 @@ h2 {
   margin-top: 15px;
   cursor: pointer;
 }
-#noResults {
-  display: none;
-  color: #d7b568;
-  text-align: center;
-  padding: 15px;
-  line-height: 1.5;
-}
+
 footer {
   text-align: center;
   padding: 30px 15px;
@@ -161,10 +241,12 @@ footer {
   border-top: 1px solid #29364a;
   font-size: 13px;
 }
+
 @media(min-width:650px) {
   .categories {
     grid-template-columns: repeat(4,1fr);
   }
+
   .hero h1 {
     font-size: 42px;
   }
@@ -183,18 +265,24 @@ footer {
   <h1>Tražiš odgovor?<br><span>Pronađi ga ovde.</span></h1>
   <p>Korisni odgovori na svakodnevna pitanja.<br>Jednostavno, brzo i povoljno.</p>
 
-  <div class="search">
-    <input
-      id="searchInput"
-      placeholder="Šta želiš da saznaš?"
-      oninput="searchQuestions()"
-    >
-    <button onclick="searchQuestions()">Traži</button>
+  <div class="search-area">
+    <div class="search">
+      <input
+        id="searchInput"
+        placeholder="Šta želiš da saznaš?"
+        oninput="searchQuestions()"
+        autocomplete="off"
+      >
+      <button onclick="searchQuestions()">Traži</button>
+    </div>
+
+    <div id="searchResults"></div>
   </div>
 </div>
 
 <section>
   <h2>Kategorije</h2>
+
   <div class="categories">
     <div class="category">💼 Posao</div>
     <div class="category">💰 Novac</div>
@@ -233,10 +321,6 @@ footer {
     </div>
 
   </div>
-
-  <p id="noResults">
-    Nismo pronašli pitanje. Pokušaj sa drugim rečima.
-  </p>
 
   <div id="answerBox">
     <h3 id="answerTitle"></h3>
@@ -330,50 +414,118 @@ Savet: Prati troškove najmanje 30 dana.`
 
 };
 
+const searchableQuestions = [
+{
+id: "q1",
+title: "Kako pronaći dodatni posao bez iskustva?",
+price: "5 RSD",
+keywords: "posao rad iskustvo zaposlenje dodatni"
+},
+{
+id: "q2",
+title: "Kako pravilno sastaviti CV?",
+price: "10 RSD",
+keywords: "cv biografija radna biografija zaposlenje"
+},
+{
+id: "q3",
+title: "Kako pokrenuti mali posao?",
+price: "15 RSD",
+keywords: "posao biznis firma preduzetnik zarada"
+},
+{
+id: "q4",
+title: "Kako smanjiti mesečne troškove?",
+price: "5 RSD",
+keywords: "novac troskovi racuni stednja"
+}
+];
+
+function searchQuestions() {
+
+const input = document.getElementById("searchInput");
+const results = document.getElementById("searchResults");
+const query = input.value.toLowerCase().trim();
+
+results.innerHTML = "";
+
+if (query.length === 0) {
+results.style.display = "none";
+return;
+}
+
+const matches = searchableQuestions.filter(item => {
+
+const searchableText =
+(item.title + " " + item.keywords).toLowerCase();
+
+return searchableText.includes(query);
+
+});
+
+results.style.display = "block";
+
+if (matches.length === 0) {
+results.innerHTML =
+'<div class="no-results">Nismo pronašli pitanje. Pokušaj sa drugim rečima.</div>';
+return;
+}
+
+const label = document.createElement("div");
+label.className = "result-label";
+label.textContent = "PRONAĐENA PITANJA";
+
+results.appendChild(label);
+
+matches.forEach(item => {
+
+const result = document.createElement("div");
+result.className = "result-item";
+
+const title = document.createElement("span");
+title.className = "result-title";
+title.textContent = item.title;
+
+const price = document.createElement("span");
+price.className = "result-price";
+price.textContent = item.price;
+
+result.appendChild(title);
+result.appendChild(price);
+
+result.onclick = function() {
+openAnswer(item.id);
+};
+
+results.appendChild(result);
+
+});
+
+}
+
 function openAnswer(id) {
-  const answer = answers[id];
 
-  if (!answer) return;
+const answer = answers[id];
 
-  document.getElementById("answerTitle").textContent = answer.title;
-  document.getElementById("answerText").textContent = answer.text;
-  document.getElementById("answerBox").style.display = "block";
+if (!answer) return;
 
-  document.getElementById("answerBox").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+document.getElementById("answerTitle").textContent = answer.title;
+document.getElementById("answerText").textContent = answer.text;
+document.getElementById("answerBox").style.display = "block";
+
+document.getElementById("searchResults").style.display = "none";
+
+document.getElementById("answerBox").scrollIntoView({
+behavior: "smooth",
+block: "start"
+});
+
 }
 
 function closeAnswer() {
-  document.getElementById("answerBox").style.display = "none";
-}
 
-function searchQuestions() {
-  const query = document.getElementById("searchInput").value
-    .toLowerCase()
-    .trim();
+document.getElementById("answerBox").style.display = "none";
 
-  const cards = document.querySelectorAll(".question");
-  const answerBox = document.getElementById("answerBox");
-  const noResults = document.getElementById("noResults");
-
-  answerBox.style.display = "none";
-
-  let found = 0;
-
-  cards.forEach(card => {
-    const text = card.innerText.toLowerCase();
-
-    if (text.includes(query)) {
-      card.style.display = "block";
-      found++;
-    } else {
-      card.style.display = "none";
-    }
-  });
-
-  noResults.style.display = found === 0 ? "block" : "none";
 }
 
 </script>
