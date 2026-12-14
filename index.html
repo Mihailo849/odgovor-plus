@@ -221,17 +221,19 @@ footer{text-align:center;color:var(--muted);padding:30px 10px;border-top:1px sol
 </div>
 
 <script>
-// UBACI SVOJE PODATKE IZ SUPABASE:
-const SUPABASE_URL = 
-const SUPABASE_PUBLISHABLE_KEY = 
+
+// SUPABASE PODEŠAVANJA
+const SUPABASE_URL = "https://piteigpgsrhvkhfllror.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_bXST_gCPdbsQma_-M5B3NA_20GJ2B4c";
 
 const supabaseReady =
   SUPABASE_URL.startsWith("https://") &&
-  !SUPABASE_PUBLISHABLE_KEY.startsWith("OVDE_");
+  SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_");
 
-const db = supabaseReady
+const db = supabaseReady && window.supabase
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
   : null;
+
 
 const questions = [
  {id:1,category:"Telefon",title:"Kako osloboditi memoriju na telefonu?",desc:"Oslobodi prostor i ubrzaj telefon.",answer:"Prvo proveri šta zauzima najviše prostora. Nemoj nasumično brisati sistemske fajlove.",guide:"phone"},
