@@ -147,6 +147,13 @@ h2 {
   margin-top: 15px;
   cursor: pointer;
 }
+#noResults {
+  display: none;
+  color: #d7b568;
+  text-align: center;
+  padding: 15px;
+  line-height: 1.5;
+}
 footer {
   text-align: center;
   padding: 30px 15px;
@@ -177,7 +184,11 @@ footer {
   <p>Korisni odgovori na svakodnevna pitanja.<br>Jednostavno, brzo i povoljno.</p>
 
   <div class="search">
-    <input id="searchInput" placeholder="Šta želiš da saznaš?">
+    <input
+      id="searchInput"
+      placeholder="Šta želiš da saznaš?"
+      oninput="searchQuestions()"
+    >
     <button onclick="searchQuestions()">Traži</button>
   </div>
 </div>
@@ -201,27 +212,31 @@ footer {
 
   <div class="questions" id="questions">
 
-    <div class="question" data-id="q1" onclick="openAnswer('q1')">
+    <div class="question" onclick="openAnswer('q1')">
       <p>Kako pronaći dodatni posao bez iskustva?</p>
       <span class="price">5 RSD</span>
     </div>
 
-    <div class="question" data-id="q2" onclick="openAnswer('q2')">
+    <div class="question" onclick="openAnswer('q2')">
       <p>Kako pravilno sastaviti CV?</p>
       <span class="price">10 RSD</span>
     </div>
 
-    <div class="question" data-id="q3" onclick="openAnswer('q3')">
+    <div class="question" onclick="openAnswer('q3')">
       <p>Kako pokrenuti mali posao?</p>
       <span class="price">15 RSD</span>
     </div>
 
-    <div class="question" data-id="q4" onclick="openAnswer('q4')">
+    <div class="question" onclick="openAnswer('q4')">
       <p>Kako smanjiti mesečne troškove?</p>
       <span class="price">5 RSD</span>
     </div>
 
   </div>
+
+  <p id="noResults">
+    Nismo pronašli pitanje. Pokušaj sa drugim rečima.
+  </p>
 
   <div id="answerBox">
     <h3 id="answerTitle"></h3>
@@ -230,7 +245,6 @@ footer {
       ← Nazad na pitanja
     </button>
   </div>
-
 </section>
 
 <footer>
@@ -242,9 +256,9 @@ footer {
 
 const answers = {
 
-  q1: {
-    title: "Kako pronaći dodatni posao bez iskustva?",
-    text: `Pronalaženje dodatnog posla bez prethodnog iskustva jeste moguće.
+q1: {
+title: "Kako pronaći dodatni posao bez iskustva?",
+text: `Pronalaženje dodatnog posla bez prethodnog iskustva jeste moguće.
 
 1. Prvo odredi koliko vremena možeš da izdvojiš za dodatni posao.
 
@@ -252,69 +266,67 @@ const answers = {
 
 3. Napravi jednostavan CV u kojem ćeš navesti svoje obrazovanje, veštine i odgovornost.
 
-4. Ne oslanjaj se samo na oglase. Direktno kontaktiraj poslodavce i pitaj da li im je potreban dodatni radnik.
+4. Ne oslanjaj se samo na oglase. Direktno kontaktiraj poslodavce.
 
-5. Pre prihvatanja posla proveri radno vreme, zaradu, način isplate i uslove zaposlenja.
+5. Pre prihvatanja posla proveri radno vreme, zaradu i uslove zaposlenja.
 
-Savet: Počni od poslova koji ne zahtevaju prethodno iskustvo i postepeno gradi radnu biografiju.`
-  },
+Savet: Počni od poslova koji ne zahtevaju prethodno iskustvo.`
+},
 
-  q2: {
-    title: "Kako pravilno sastaviti CV?",
-    text: `Dobar CV treba da bude pregledan, kratak i profesionalan.
-
-Preporučeni redosled:
+q2: {
+title: "Kako pravilno sastaviti CV?",
+text: `Dobar CV treba da bude pregledan, kratak i profesionalan.
 
 1. Lični podaci – ime, prezime, telefon i imejl adresa.
 
 2. Obrazovanje – naziv škole i stečeno zvanje.
 
-3. Radno iskustvo – prethodni poslovi, poslodavci i period rada.
+3. Radno iskustvo – prethodni poslovi i period rada.
 
-4. Veštine – poznavanje računara, jezici, vozačka dozvola i druge relevantne sposobnosti.
+4. Veštine – poznavanje računara, jezici i druge sposobnosti.
 
-5. Dodatne informacije – kursevi, sertifikati i druge kvalifikacije.
+5. Dodatne informacije – kursevi i sertifikati.
 
-Savet: Prilagodi CV poslu za koji konkurišeš. Istakni iskustvo i veštine koje su najvažnije za tu poziciju.`
-  },
+Savet: Prilagodi CV poslu za koji konkurišeš.`
+},
 
-  q3: {
-    title: "Kako pokrenuti mali posao?",
-    text: `Pokretanje malog posla zahteva planiranje i kontrolu troškova.
+q3: {
+title: "Kako pokrenuti mali posao?",
+text: `Pokretanje malog posla zahteva planiranje i kontrolu troškova.
 
 1. Izaberi delatnost kojom želiš da se baviš.
 
-2. Istraži da li postoji potražnja za tvojim proizvodom ili uslugom.
+2. Istraži da li postoji potražnja.
 
-3. Izračunaj početne troškove, mesečne obaveze i očekivane prihode.
+3. Izračunaj početne troškove i očekivane prihode.
 
-4. Proveri koje su registracije, dozvole i zakonske obaveze potrebne.
+4. Proveri potrebne registracije i zakonske obaveze.
 
 5. Počni sa najmanjim održivim ulaganjem.
 
-6. Prati prihode i rashode od prvog dana.
+6. Prati prihode i rashode.
 
-Savet: Pre većeg ulaganja proveri interesovanje potencijalnih kupaca. Tako smanjuješ rizik nepotrebnih troškova.`
-  },
+Savet: Pre većeg ulaganja proveri interesovanje potencijalnih kupaca.`
+},
 
-  q4: {
-    title: "Kako smanjiti mesečne troškove?",
-    text: `Za bolju kontrolu novca najvažnije je da znaš gde odlazi tvoj novac.
+q4: {
+title: "Kako smanjiti mesečne troškove?",
+text: `Za bolju kontrolu novca najvažnije je da znaš gde odlazi tvoj novac.
 
 1. Zapiši sve mesečne prihode i rashode.
 
-2. Odvoji obavezne troškove kao što su računi, stanarina i hrana.
+2. Odvoji obavezne troškove.
 
-3. Proveri pretplate i usluge koje ne koristiš.
+3. Proveri pretplate koje ne koristiš.
 
 4. Planiraj kupovinu namirnica unapred.
 
 5. Upoređuj cene pre kupovine.
 
-6. Odredi mali iznos koji ćeš svakog meseca ostavljati sa strane.
+6. Odredi iznos koji ćeš ostavljati sa strane.
 
-Savet: Prati troškove najmanje 30 dana. Tako ćeš najlakše pronaći gde možeš da uštediš.`
-  }
+Savet: Prati troškove najmanje 30 dana.`
+}
 
 };
 
@@ -338,14 +350,30 @@ function closeAnswer() {
 }
 
 function searchQuestions() {
-  const query = document.getElementById("searchInput").value.toLowerCase().trim();
-  const cards = document.querySelectorAll(".question");
+  const query = document.getElementById("searchInput").value
+    .toLowerCase()
+    .trim();
 
-  closeAnswer();
+  const cards = document.querySelectorAll(".question");
+  const answerBox = document.getElementById("answerBox");
+  const noResults = document.getElementById("noResults");
+
+  answerBox.style.display = "none";
+
+  let found = 0;
 
   cards.forEach(card => {
-    card.style.display = card.innerText.toLowerCase().includes(query) ? "block" : "none";
+    const text = card.innerText.toLowerCase();
+
+    if (text.includes(query)) {
+      card.style.display = "block";
+      found++;
+    } else {
+      card.style.display = "none";
+    }
   });
+
+  noResults.style.display = found === 0 ? "block" : "none";
 }
 
 </script>
