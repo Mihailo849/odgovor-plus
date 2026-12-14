@@ -4,529 +4,1284 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ODGOVOR+ | Pronađi odgovor</title>
+<meta name="theme-color" content="#080e1b">
+<meta name="description" content="ODGOVOR+ - Pronađi koristan odgovor na svakodnevna pitanja.">
+<title>ODGOVOR+ | Pravo pitanje. Koristan odgovor.</title>
 
 <style>
-* {
-  box-sizing: border-box;
+:root {
+  --bg:#080e1b;
+  --panel:#111c2e;
+  --panel2:#17243a;
+  --gold:#d7b568;
+  --gold2:#c6a45e;
+  --text:#f4f0e6;
+  --muted:#aab1bd;
+  --border:#29364a;
 }
-
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
 body {
-  margin: 0;
-  background: #080e1b;
-  color: #f4f0e6;
-  font-family: Arial, sans-serif;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
 }
-
+button,input,textarea {font:inherit}
+button {cursor:pointer}
 header {
-  padding: 22px 16px;
-  text-align: center;
-  border-bottom: 1px solid #b99750;
+  padding:19px 16px;
+  border-bottom:1px solid #b99750;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  max-width:1200px;
+  margin:auto;
 }
-
+.header-wrap {
+  background:var(--bg);
+  border-bottom:1px solid #29364a;
+}
 .logo {
-  color: #d7b568;
-  font-size: 34px;
-  font-weight: bold;
-  letter-spacing: 3px;
+  color:var(--gold);
+  font-size:29px;
+  font-weight:800;
+  letter-spacing:3px;
 }
-
-.logo span {
-  color: white;
+.logo span {color:white}
+.tagline {color:var(--muted);font-size:11px;margin-top:5px}
+.header-link {
+  background:transparent;
+  color:var(--gold);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:10px 12px;
+  font-size:12px;
 }
-
-.tagline {
-  color: #aaa;
-  margin-top: 8px;
-  font-size: 13px;
-}
-
 .hero {
-  text-align: center;
-  padding: 65px 18px 45px;
-  background: linear-gradient(180deg,#17243a,#080e1b);
+  text-align:center;
+  padding:58px 18px 38px;
+  background:linear-gradient(180deg,#17243a,#080e1b);
 }
-
 .hero h1 {
-  font-size: 30px;
-  line-height: 1.2;
-  margin: 0 0 14px;
+  font-size:34px;
+  line-height:1.2;
+  margin:0 0 14px;
 }
-
-.hero h1 span {
-  color: #d7b568;
-}
-
+.hero h1 span {color:var(--gold)}
 .hero p {
-  color: #b9bdc8;
-  line-height: 1.6;
+  color:#b9bdc8;
+  line-height:1.6;
+  font-size:14px;
 }
-
 .search-area {
-  max-width: 550px;
-  margin: 28px auto 0;
-  position: relative;
+  max-width:620px;
+  margin:27px auto 0;
+  position:relative;
 }
-
 .search {
-  display: flex;
-  width: 100%;
+  display:flex;
+  background:#101a2b;
+  border:1px solid var(--gold);
+  border-radius:10px;
+  overflow:hidden;
 }
-
 .search input {
-  flex: 1;
-  min-width: 0;
-  padding: 15px;
-  border: 1px solid #b99750;
-  border-radius: 8px 0 0 8px;
-  background: #101a2b;
-  color: white;
-  font-size: 15px;
-  outline: none;
+  flex:1;
+  min-width:0;
+  padding:16px;
+  background:transparent;
+  border:0;
+  outline:none;
+  color:white;
+  font-size:15px;
 }
-
-.search input:focus {
-  border-color: #e2c477;
-}
-
 .search button {
-  border: 0;
-  background: #c6a45e;
-  color: #111827;
-  padding: 0 17px;
-  border-radius: 0 8px 8px 0;
-  font-weight: bold;
+  background:var(--gold2);
+  color:#111827;
+  border:0;
+  padding:0 19px;
+  font-weight:bold;
 }
-
 #searchResults {
-  display: none;
-  text-align: left;
-  background: #111c2e;
-  border: 1px solid #b99750;
-  border-radius: 8px;
-  margin-top: 8px;
-  overflow: hidden;
+  display:none;
+  position:absolute;
+  top:calc(100% + 7px);
+  left:0;
+  right:0;
+  background:var(--panel);
+  border:1px solid var(--gold);
+  border-radius:9px;
+  text-align:left;
+  z-index:10;
+  overflow:hidden;
+  box-shadow:0 12px 30px #0008;
 }
-
 .result-label {
-  color: #d7b568;
-  font-size: 11px;
-  padding: 12px 14px 5px;
-  letter-spacing: 1px;
+  padding:12px 14px 7px;
+  font-size:10px;
+  color:var(--gold);
+  letter-spacing:1px;
 }
-
 .result-item {
-  padding: 13px 14px;
-  border-top: 1px solid #29364a;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  padding:13px 14px;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  cursor:pointer;
 }
-
-.result-item:active {
-  background: #1c2a40;
+.result-item:active {background:var(--panel2)}
+.result-title {font-size:13px;line-height:1.4}
+.result-price {font-size:12px;color:var(--gold);white-space:nowrap}
+.no-results {padding:16px;color:var(--muted);font-size:13px}
+.container {
+  max-width:1100px;
+  margin:auto;
+  padding:25px 17px;
 }
-
-.result-title {
-  color: #dce0e8;
-  font-size: 13px;
-  line-height: 1.5;
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-bottom:32px;
 }
-
-.result-price {
-  color: #d7b568;
-  font-size: 12px;
-  font-weight: bold;
-  white-space: nowrap;
+.stat {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+  text-align:center;
+  padding:15px 5px;
 }
-
-.no-results {
-  padding: 14px;
-  color: #aaa;
-  font-size: 13px;
-  text-align: center;
+.stat strong {
+  display:block;
+  color:var(--gold);
+  font-size:21px;
 }
-
-section {
-  padding: 30px 18px;
-  max-width: 900px;
-  margin: auto;
+.stat span {font-size:11px;color:var(--muted)}
+.section-title {
+  color:var(--gold);
+  font-size:21px;
+  margin:0 0 17px;
 }
-
-h2 {
-  color: #d7b568;
-  font-size: 21px;
-  margin-bottom: 20px;
-}
-
 .categories {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 12px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-bottom:34px;
 }
-
 .category {
-  background: #111c2e;
-  border: 1px solid #29364a;
-  border-radius: 10px;
-  padding: 20px 10px;
-  text-align: center;
-  color: #eee;
+  padding:17px 10px;
+  border-radius:10px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  color:white;
+  text-align:center;
+  font-size:13px;
 }
-
-.questions {
-  display: grid;
-  gap: 12px;
+.category.active,.category:active {
+  border-color:var(--gold);
+  background:var(--panel2);
+  color:var(--gold);
 }
-
-.question {
-  background: #111c2e;
-  border: 1px solid #29364a;
-  border-radius: 10px;
-  padding: 17px;
-  cursor: pointer;
+.toolbar {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
 }
-
-.question:active {
-  border-color: #d7b568;
+.tab {
+  background:var(--panel);
+  border:1px solid var(--border);
+  color:var(--muted);
+  padding:10px 13px;
+  border-radius:8px;
+  font-size:12px;
 }
-
-.question p {
-  margin: 0 0 12px;
-  line-height: 1.4;
+.tab.active {
+  color:var(--gold);
+  border-color:var(--gold);
 }
-
+.question-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.question-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:16px;
+  min-width:0;
+}
+.question-card:active {border-color:var(--gold)}
+.card-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:6px;
+  margin-bottom:13px;
+}
+.card-category {
+  color:var(--gold);
+  font-size:10px;
+}
+.favorite {
+  background:transparent;
+  color:var(--muted);
+  border:0;
+  font-size:20px;
+  padding:0 3px;
+}
+.favorite.saved {color:var(--gold)}
+.card-title {
+  font-size:14px;
+  line-height:1.5;
+  min-height:63px;
+  margin:0 0 13px;
+}
+.card-bottom {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:6px;
+}
 .price {
-  color: #d7b568;
-  font-weight: bold;
+  color:var(--gold);
+  font-weight:bold;
+  font-size:12px;
 }
-
-#answerBox {
-  display: none;
-  background: #111c2e;
-  border: 1px solid #b99750;
-  border-radius: 10px;
-  padding: 20px;
-  margin-top: 25px;
-  line-height: 1.7;
+.open-btn {
+  background:#24344c;
+  color:#eee;
+  border:0;
+  border-radius:6px;
+  padding:9px 10px;
+  font-size:11px;
 }
-
-#answerBox h3 {
-  color: #d7b568;
-  line-height: 1.4;
+.empty {
+  display:none;
+  padding:30px 12px;
+  text-align:center;
+  color:var(--muted);
+  background:var(--panel);
+  border-radius:10px;
+  line-height:1.6;
 }
-
+#answerView {
+  display:none;
+  background:var(--panel);
+  border:1px solid var(--gold);
+  border-radius:12px;
+  padding:22px;
+  margin-top:20px;
+}
+.answer-category {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:1px;
+}
+#answerTitle {
+  font-size:22px;
+  line-height:1.4;
+  margin:13px 0;
+}
 #answerText {
-  white-space: pre-line;
-  color: #e0e2e8;
+  color:#d9dce4;
+  font-size:15px;
+  line-height:1.8;
+  white-space:pre-line;
 }
-
-.backButton {
-  background: #c6a45e;
-  color: #111827;
-  border: 0;
-  border-radius: 7px;
-  padding: 12px 18px;
-  font-weight: bold;
-  margin-top: 15px;
-  cursor: pointer;
+.answer-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:20px;
 }
-
+.action-btn {
+  border:1px solid var(--border);
+  background:#1a2a40;
+  color:white;
+  padding:11px 14px;
+  border-radius:7px;
+  font-size:12px;
+}
+.action-btn.primary {
+  background:var(--gold2);
+  color:#111827;
+  border-color:var(--gold2);
+  font-weight:bold;
+}
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:19px;
+  margin-top:25px;
+}
+.panel p {color:var(--muted);font-size:13px;line-height:1.6}
+.panel input,.panel textarea {
+  width:100%;
+  background:#0b1423;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:13px;
+  margin:7px 0 12px;
+  outline:none;
+}
+.panel textarea {min-height:100px;resize:vertical}
+.panel input:focus,.panel textarea:focus {border-color:var(--gold)}
+.submit-btn {
+  width:100%;
+  background:var(--gold2);
+  color:#111827;
+  border:0;
+  border-radius:7px;
+  padding:13px;
+  font-weight:bold;
+}
+.notice {
+  font-size:11px!important;
+  color:#d7b568!important;
+}
 footer {
-  text-align: center;
-  padding: 30px 15px;
-  color: #888;
-  border-top: 1px solid #29364a;
-  font-size: 13px;
+  border-top:1px solid var(--border);
+  text-align:center;
+  padding:30px 15px;
+  color:#888;
+  font-size:12px;
+  line-height:1.8;
+  margin-top:30px;
 }
-
-@media(min-width:650px) {
-  .categories {
-    grid-template-columns: repeat(4,1fr);
-  }
-
-  .hero h1 {
-    font-size: 42px;
-  }
+.toast {
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#24344c;
+  color:white;
+  padding:12px 18px;
+  border:1px solid var(--gold);
+  border-radius:8px;
+  font-size:13px;
+  z-index:30;
+  display:none;
+  max-width:90%;
+  text-align:center;
+}
+@media(min-width:700px) {
+  .hero h1 {font-size:46px}
+  .categories {grid-template-columns:repeat(4,1fr)}
+  .question-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .container {padding:35px 25px}
+}
+@media(max-width:390px) {
+  .question-grid {grid-template-columns:1fr}
+  .hero h1 {font-size:29px}
 }
 </style>
 </head>
 
 <body>
 
+<div class="header-wrap">
 <header>
-  <div class="logo">ODGOVOR<span>+</span></div>
-  <div class="tagline">Pravo pitanje. Koristan odgovor.</div>
+  <div>
+    <div class="logo">ODGOVOR<span>+</span></div>
+    <div class="tagline">Pravo pitanje. Koristan odgovor.</div>
+  </div>
+  <button class="header-link" onclick="showFavorites()">♡ Omiljena</button>
 </header>
+</div>
 
 <div class="hero">
   <h1>Tražiš odgovor?<br><span>Pronađi ga ovde.</span></h1>
-  <p>Korisni odgovori na svakodnevna pitanja.<br>Jednostavno, brzo i povoljno.</p>
+  <p>Korisni odgovori na svakodnevna pitanja.<br>
+  Jednostavno, brzo i povoljno.</p>
 
   <div class="search-area">
     <div class="search">
-      <input
-        id="searchInput"
-        placeholder="Šta želiš da saznaš?"
-        oninput="searchQuestions()"
-        autocomplete="off"
-      >
+      <input id="searchInput" placeholder="Šta želiš da saznaš?"
+      autocomplete="off" oninput="searchQuestions()">
       <button onclick="searchQuestions()">Traži</button>
     </div>
-
     <div id="searchResults"></div>
   </div>
 </div>
 
-<section>
-  <h2>Kategorije</h2>
+<main class="container">
 
-  <div class="categories">
-    <div class="category">💼 Posao</div>
-    <div class="category">💰 Novac</div>
-    <div class="category">🏠 Kuća</div>
-    <div class="category">🚗 Automobili</div>
-    <div class="category">📱 Tehnologija</div>
-    <div class="category">📚 Obrazovanje</div>
-    <div class="category">⚖️ Pravo</div>
-    <div class="category">🌍 Svakodnevica</div>
+<div class="stats">
+  <div class="stat"><strong>30</strong><span>Pitanja i odgovora</span></div>
+  <div class="stat"><strong>08</strong><span>Kategorija</span></div>
+  <div class="stat"><strong>24/7</strong><span>Dostupno online</span></div>
+</div>
+
+<h2 class="section-title">Istraži kategorije</h2>
+
+<div class="categories" id="categories">
+  <button class="category" onclick="filterCategory('Posao')">💼 Posao</button>
+  <button class="category" onclick="filterCategory('Novac')">💰 Novac</button>
+  <button class="category" onclick="filterCategory('Kuća')">🏠 Kuća</button>
+  <button class="category" onclick="filterCategory('Automobili')">🚗 Automobili</button>
+  <button class="category" onclick="filterCategory('Tehnologija')">📱 Tehnologija</button>
+  <button class="category" onclick="filterCategory('Obrazovanje')">📚 Obrazovanje</button>
+  <button class="category" onclick="filterCategory('Pravo')">⚖️ Pravo</button>
+  <button class="category" onclick="filterCategory('Svakodnevica')">🌍 Svakodnevica</button>
+</div>
+
+<h2 class="section-title" id="listHeading">Baza pitanja</h2>
+
+<div class="toolbar">
+  <button class="tab active" id="allTab" onclick="showAll()">Sva pitanja</button>
+  <button class="tab" id="popularTab" onclick="showPopular()">Popularna</button>
+  <button class="tab" id="recentTab" onclick="showRecent()">Nedavno otvorena</button>
+  <button class="tab" id="favoriteTab" onclick="showFavorites()">♡ Omiljena</button>
+</div>
+
+<div class="question-grid" id="questionList"></div>
+<div class="empty" id="emptyMessage">Nema pitanja u ovoj listi.<br>Pokušaj sa drugom kategorijom ili pretragom.</div>
+
+<div id="answerView">
+  <div class="answer-category" id="answerCategory"></div>
+  <h2 id="answerTitle"></h2>
+  <div id="answerText"></div>
+  <div class="answer-actions">
+    <button class="action-btn" onclick="closeAnswer()">← Nazad</button>
+    <button class="action-btn" onclick="toggleCurrentFavorite()">♡ Sačuvaj</button>
+    <button class="action-btn primary" onclick="shareAnswer()">Podeli odgovor</button>
   </div>
-</section>
+</div>
 
-<section>
-  <h2>Popularna pitanja</h2>
+<div class="panel" id="suggestPanel">
+  <h2 class="section-title">Nedostaje ti odgovor?</h2>
+  <p>Predloži pitanje koje želiš da pronađeš na ODGOVOR+ platformi.</p>
 
-  <div class="questions" id="questions">
+  <form id="suggestForm">
+    <input id="suggestQuestion" maxlength="180"
+    placeholder="Napiši svoje pitanje..." required>
+    <textarea id="suggestDetails" maxlength="500"
+    placeholder="Dodatno objašnjenje (nije obavezno)"></textarea>
+    <button class="submit-btn" type="submit">Pošalji predlog pitanja</button>
+  </form>
+  <p class="notice">Predlozi se trenutno čuvaju samo na ovom uređaju. Još nisu poslati administratoru.</p>
+</div>
 
-    <div class="question" onclick="openAnswer('q1')">
-      <p>Kako pronaći dodatni posao bez iskustva?</p>
-      <span class="price">5 RSD</span>
-    </div>
+<div class="panel">
+  <h2 class="section-title">O platformi</h2>
+  <p>ODGOVOR+ je platforma za pronalaženje unapred pripremljenih odgovora na svakodnevna pitanja. Naš cilj je da korisnicima omogućimo jednostavan pristup korisnim i razumljivim informacijama.</p>
+</div>
 
-    <div class="question" onclick="openAnswer('q2')">
-      <p>Kako pravilno sastaviti CV?</p>
-      <span class="price">10 RSD</span>
-    </div>
-
-    <div class="question" onclick="openAnswer('q3')">
-      <p>Kako pokrenuti mali posao?</p>
-      <span class="price">15 RSD</span>
-    </div>
-
-    <div class="question" onclick="openAnswer('q4')">
-      <p>Kako smanjiti mesečne troškove?</p>
-      <span class="price">5 RSD</span>
-    </div>
-
-  </div>
-
-  <div id="answerBox">
-    <h3 id="answerTitle"></h3>
-    <div id="answerText"></div>
-    <button class="backButton" onclick="closeAnswer()">
-      ← Nazad na pitanja
-    </button>
-  </div>
-</section>
+</main>
 
 <footer>
-  ODGOVOR+ © 2026<br>
-  Korisne informacije na jednom mestu.
+  <strong style="color:#d7b568">ODGOVOR+ © 2026</strong><br>
+  Pravo pitanje. Koristan odgovor.<br>
+  <span>Informacije su informativnog karaktera.</span>
 </footer>
+
+<div class="toast" id="toast"></div>
 
 <script>
 
-const answers = {
+const questions = [
 
-q1: {
-title: "Kako pronaći dodatni posao bez iskustva?",
-text: `Pronalaženje dodatnog posla bez prethodnog iskustva jeste moguće.
+{
+id:1,category:"Posao",price:5,popular:true,
+title:"Kako pronaći dodatni posao bez iskustva?",
+keywords:"rad zaposlenje posao iskustvo dodatni oglas",
+answer:`Pronalaženje posla bez prethodnog iskustva jeste moguće.
 
-1. Prvo odredi koliko vremena možeš da izdvojiš za dodatni posao.
+1. Pronađi oglase koji ne zahtevaju iskustvo.
+2. Pripremi kratak i pregledan CV.
+3. Istakni svoje veštine, odgovornost i spremnost za učenje.
+4. Kontaktiraj poslodavce direktno.
+5. Proveri radno vreme, zaradu i uslove zaposlenja.
 
-2. Potraži oglase za pomoćne radnike, dostavljače, radnike u trgovini i sezonske poslove.
-
-3. Napravi jednostavan CV u kojem ćeš navesti svoje obrazovanje, veštine i odgovornost.
-
-4. Ne oslanjaj se samo na oglase. Direktno kontaktiraj poslodavce.
-
-5. Pre prihvatanja posla proveri radno vreme, zaradu i uslove zaposlenja.
-
-Savet: Počni od poslova koji ne zahtevaju prethodno iskustvo.`
+Savet: Ne odbacuj pomoćne i početne pozicije. One mogu biti prvi korak ka boljem poslu.`
 },
+{
+id:2,category:"Posao",price:10,popular:true,
+title:"Kako pravilno sastaviti CV?",
+keywords:"biografija radna biografija posao zaposlenje dokument",
+answer:`Dobar CV treba da bude pregledan, tačan i prilagođen poslu.
 
-q2: {
-title: "Kako pravilno sastaviti CV?",
-text: `Dobar CV treba da bude pregledan, kratak i profesionalan.
+Obavezne celine:
+1. Ime i kontakt podaci.
+2. Obrazovanje.
+3. Radno iskustvo.
+4. Veštine i znanje jezika.
+5. Vozačka dozvola i sertifikati, ako su relevantni.
 
-1. Lični podaci – ime, prezime, telefon i imejl adresa.
+Koristi jednostavan raspored i kratke rečenice. Najvažnije iskustvo stavi na početak.
 
-2. Obrazovanje – naziv škole i stečeno zvanje.
-
-3. Radno iskustvo – prethodni poslovi i period rada.
-
-4. Veštine – poznavanje računara, jezici i druge sposobnosti.
-
-5. Dodatne informacije – kursevi i sertifikati.
-
-Savet: Prilagodi CV poslu za koji konkurišeš.`
+Savet: Proveri pravopis i sačuvaj CV u PDF formatu pre slanja.`
 },
+{
+id:3,category:"Posao",price:10,
+title:"Kako se pripremiti za razgovor za posao?",
+keywords:"intervju poslodavac pitanja razgovor zaposlenje",
+answer:`Priprema za razgovor povećava sigurnost i ostavlja bolji utisak.
 
-q3: {
-title: "Kako pokrenuti mali posao?",
-text: `Pokretanje malog posla zahteva planiranje i kontrolu troškova.
+1. Informiši se o firmi.
+2. Pročitaj ponovo oglas za posao.
+3. Pripremi kratak odgovor o svom iskustvu.
+4. Razmisli o pitanjima koja želiš da postaviš.
+5. Dođi nekoliko minuta ranije.
 
-1. Izaberi delatnost kojom želiš da se baviš.
+Budi iskren o svom iskustvu i nemoj izmišljati veštine.
 
-2. Istraži da li postoji potražnja.
-
-3. Izračunaj početne troškove i očekivane prihode.
-
-4. Proveri potrebne registracije i zakonske obaveze.
-
-5. Počni sa najmanjim održivim ulaganjem.
-
-6. Prati prihode i rashode.
-
-Savet: Pre većeg ulaganja proveri interesovanje potencijalnih kupaca.`
+Obavezno pitaj za platu, radno vreme, ugovor i slobodne dane.`
 },
+{
+id:4,category:"Posao",price:5,
+title:"Kako napisati dobru prijavu za posao?",
+keywords:"konkurs prijava poruka poslodavac email",
+answer:`Prijava treba da bude kratka, profesionalna i konkretna.
 
-q4: {
-title: "Kako smanjiti mesečne troškove?",
-text: `Za bolju kontrolu novca najvažnije je da znaš gde odlazi tvoj novac.
+Navedi:
+1. Za koju poziciju se prijavljuješ.
+2. Zašto te posao zanima.
+3. Koje iskustvo i veštine poseduješ.
+4. Da možeš dostaviti dodatne informacije.
 
-1. Zapiši sve mesečne prihode i rashode.
+Priloži CV i proveri da li su kontakt podaci ispravni.
 
-2. Odvoji obavezne troškove.
+Izbegavaj predugačke poruke i neformalne izraze.`
+},
+{
+id:5,category:"Posao",price:15,
+title:"Kako prepoznati dobar oglas za posao?",
+keywords:"prevara poslodavac zarada oglas rad",
+answer:`Dobar oglas jasno navodi osnovne uslove rada.
 
-3. Proveri pretplate koje ne koristiš.
+Proveri:
+1. Naziv i podatke poslodavca.
+2. Opis radnog mesta.
+3. Mesto rada i radno vreme.
+4. Zaradu ili način obračuna.
+5. Vrstu ugovora.
 
-4. Planiraj kupovinu namirnica unapred.
+Budi oprezan ako se traži uplata novca unapred za zaposlenje ili ako poslodavac odbija da objasni uslove.
 
-5. Upoređuj cene pre kupovine.
+Pre prihvatanja ponude traži jasne informacije o ugovoru i isplati.`
+},
+{
+id:6,category:"Novac",price:5,popular:true,
+title:"Kako smanjiti mesečne troškove?",
+keywords:"stednja racuni budzet troskovi novac",
+answer:`Prvi korak je da utvrdiš gde odlazi novac.
 
-6. Odredi iznos koji ćeš ostavljati sa strane.
+1. Zapiši sve prihode.
+2. Zapiši fiksne troškove.
+3. Prati svakodnevne kupovine.
+4. Otkazuj usluge koje ne koristiš.
+5. Planiraj kupovinu unapred.
+6. Odredi iznos za štednju.
 
-Savet: Prati troškove najmanje 30 dana.`
+Prati troškove najmanje 30 dana. Tako ćeš prepoznati navike koje najviše opterećuju budžet.`
+},
+{
+id:7,category:"Novac",price:10,
+title:"Kako napraviti mesečni budžet?",
+keywords:"planiranje plata prihodi rashodi novac",
+answer:`Mesečni budžet je plan raspodele novca.
+
+1. Zapiši ukupne mesečne prihode.
+2. Oduzmi stanarinu, račune i druge obaveze.
+3. Odredi budžet za hranu i prevoz.
+4. Predvidi novac za neplanirane troškove.
+5. Odvoji deo za štednju ako je moguće.
+
+Nemoj planirati troškove na osnovu novca koji još nisi zaradio.
+
+Ažuriraj budžet jednom nedeljno.`
+},
+{
+id:8,category:"Novac",price:15,
+title:"Kako napraviti fond za hitne slučajeve?",
+keywords:"rezerva stednja sigurnost nepredvidjeni troskovi",
+answer:`Fond za hitne slučajeve služi za neplanirane troškove kao što su popravka automobila ili gubitak prihoda.
+
+Počni malim iznosima koje možeš redovno da odvajaš.
+
+1. Odredi početni cilj.
+2. Odvajaj novac odmah nakon prihoda.
+3. Drži rezervu odvojeno od novca za svakodnevnu potrošnju.
+4. Koristi je samo za stvarne hitne situacije.
+
+Dugoročni cilj može biti rezerva za nekoliko meseci osnovnih životnih troškova.`
+},
+{
+id:9,category:"Novac",price:10,
+title:"Kako proveriti koliko košta kredit?",
+keywords:"banka kamata rata zaduzenje pozajmica",
+answer:`Kod kredita nije važno samo kolika je mesečna rata.
+
+Proveri:
+1. Nominalnu kamatnu stopu.
+2. Efektivnu kamatnu stopu.
+3. Ukupan iznos koji vraćaš.
+4. Naknade i troškove obrade.
+5. Da li je kamata fiksna ili promenljiva.
+6. Uslove prevremene otplate.
+
+Uporedi ponude više banaka i traži reprezentativni primer obračuna.
+
+Ne uzimaj kredit ako rata ozbiljno ugrožava plaćanje osnovnih troškova.`
+},
+{
+id:10,category:"Novac",price:5,
+title:"Kako izbeći nepotrebnu kupovinu?",
+keywords:"impuls novac trosenje kupovina stednja",
+answer:`Impulsivna kupovina često nastaje zbog trenutne želje, a ne stvarne potrebe.
+
+Pokušaj sledeće:
+1. Sačekaj 24 sata pre veće kupovine.
+2. Napravi spisak potrebnih stvari.
+3. Uporedi cene.
+4. Izbegavaj kupovinu samo zbog popusta.
+5. Odredi mesečni limit za želje.
+
+Zapitaj se da li bi tu stvar kupio i po punoj ceni. To može pomoći da proceniš da li ti je zaista potrebna.`
+},
+{
+id:11,category:"Kuća",price:5,
+title:"Kako smanjiti potrošnju struje?",
+keywords:"struja elektricna energija racun bojler grejanje",
+answer:`Potrošnju struje možeš smanjiti promenom nekoliko navika.
+
+1. Isključuj uređaje koje ne koristiš.
+2. Koristi LED sijalice.
+3. Ne ostavljaj grejalicu uključenu bez potrebe.
+4. Redovno čisti filtere klima-uređaja.
+5. Koristi mašine kada su dovoljno napunjene.
+6. Prati potrošnju na računu.
+
+Grejanje je često veliki deo potrošnje. Obrati pažnju na izolaciju i temperaturu prostorije.`
+},
+{
+id:12,category:"Kuća",price:10,
+title:"Kako pravilno čistiti veš-mašinu?",
+keywords:"pranje ves masina odrzavanje kamenac",
+answer:`Redovno održavanje produžava vek veš-mašine.
+
+1. Očisti fioku za deterdžent.
+2. Obriši gumu oko vrata.
+3. Očisti filter prema uputstvu proizvođača.
+4. Ostavi vrata odškrinuta nakon pranja.
+5. Povremeno pokreni program za održavanje mašine.
+
+Koristi sredstvo za čišćenje namenjeno veš-mašinama i prati uputstvo.
+
+Nemoj mešati različita hemijska sredstva.`
+},
+{
+id:13,category:"Kuća",price:5,
+title:"Kako ukloniti neprijatne mirise iz frižidera?",
+keywords:"miris hrana frizider kuhinja",
+answer:`Neprijatan miris najčešće nastaje zbog pokvarene hrane ili prosutih namirnica.
+
+1. Izvadi namirnice i proveri rokove.
+2. Operi police blagim sredstvom.
+3. Osuši unutrašnjost.
+4. Proveri odvod kondenzata.
+5. Čuvaj hranu u zatvorenim posudama.
+
+Možeš postaviti otvorenu posudicu sa sodom bikarbonom za upijanje mirisa.
+
+Ako miris ostaje, proveri odvod i posudu za kondenzat.`
+},
+{
+id:14,category:"Kuća",price:10,
+title:"Kako sprečiti pojavu buđi u stanu?",
+keywords:"vlaga kondenzacija zidovi prozor plesni",
+answer:`Buđ se često pojavljuje zbog viška vlage i slabe ventilacije.
+
+1. Provetravaj prostorije svakodnevno.
+2. Koristi ventilaciju u kupatilu.
+3. Ne suši veš u zatvorenoj prostoriji bez provetravanja.
+4. Popravi curenje vode.
+5. Održavaj odgovarajuću temperaturu.
+
+Ako se buđ stalno vraća, potrebno je pronaći izvor vlage. Veće površine i ozbiljna oštećenja treba da pregleda stručnjak.`
+},
+{
+id:15,category:"Kuća",price:5,
+title:"Kako organizovati malo kupatilo?",
+keywords:"prostor police organizacija stan kupatilo",
+answer:`Malo kupatilo može biti praktično uz dobru organizaciju.
+
+1. Iskoristi prostor iznad veš-mašine.
+2. Postavi zidne police.
+3. Koristi organizatore za sitnice.
+4. Drži samo ono što redovno koristiš.
+5. Biraj svetlije boje i dobro osvetljenje.
+
+Ne opterećuj prolaze i ostavi dovoljno prostora za bezbedno korišćenje kupatila.`
+},
+{
+id:16,category:"Automobili",price:10,
+title:"Kako smanjiti potrošnju goriva?",
+keywords:"benzin dizel voznja auto potrosnja gorivo",
+answer:`Na potrošnju goriva utiču način vožnje i stanje vozila.
+
+1. Održavaj propisan pritisak u gumama.
+2. Izbegavaj nagla ubrzanja i kočenja.
+3. Ne prevozi nepotreban teret.
+4. Redovno servisiraj vozilo.
+5. Planiraj putanju i izbegavaj nepotrebne vožnje.
+6. Ne zagrevaj motor dugo u mestu bez potrebe.
+
+Prati potrošnju kroz više punjenja goriva, jer jedan rezervoar nije uvek reprezentativan.`
+},
+{
+id:17,category:"Automobili",price:5,
+title:"Šta proveriti pre kupovine polovnog automobila?",
+keywords:"polovan auto kupovina motor kilometraza pregled",
+answer:`Pre kupovine polovnog automobila proveri:
+
+1. Servisnu istoriju.
+2. Broj šasije i dokumentaciju.
+3. Stanje motora i menjača.
+4. Limariju i tragove oštećenja.
+5. Gume, kočnice i trap.
+6. Elektroniku i klima-uređaj.
+
+Obavezno organizuj pregled kod nezavisnog mehaničara i probnu vožnju.
+
+Ne oslanjaj se samo na izgled automobila ili izjave prodavca.`
+},
+{
+id:18,category:"Automobili",price:10,
+title:"Kada je vreme za mali servis automobila?",
+keywords:"ulje filter servis motor odrzavanje",
+answer:`Interval malog servisa zavisi od vozila, motora i preporuke proizvođača.
+
+Mali servis obično obuhvata:
+1. Zamenu motornog ulja.
+2. Zamenu filtera ulja.
+3. Proveru ili zamenu drugih filtera prema planu održavanja.
+4. Kontrolu nivoa tečnosti.
+5. Vizuelnu proveru važnih delova.
+
+Proveri servisnu knjižicu i fabrički interval. Ako nemaš pouzdanu istoriju održavanja, konsultuj servis.`
+},
+{
+id:19,category:"Automobili",price:15,
+title:"Šta uraditi ako se automobil pregreva?",
+keywords:"temperatura motor hladnjak rashladna tecnost",
+answer:`Pregrevanje motora može izazvati ozbiljna oštećenja.
+
+1. Bezbedno se zaustavi čim je moguće.
+2. Isključi motor kada je to bezbedno.
+3. Ne otvaraj čep rashladnog sistema dok je motor vruć.
+4. Sačekaj da se motor potpuno ohladi.
+5. Pozovi pomoć ili servis ako temperatura ostaje visoka ili postoji curenje.
+
+Nemoj nastavljati vožnju sa upozorenjem o pregrevanju.`
+},
+{
+id:20,category:"Automobili",price:5,
+title:"Kako pripremiti automobil za zimu?",
+keywords:"zimske gume antifriz akumulator sneg hladnoca",
+answer:`Pre zime proveri najvažnije delove vozila.
+
+1. Stanje i odgovarajuću vrstu pneumatika.
+2. Akumulator.
+3. Rashladnu tečnost i zaštitu od smrzavanja.
+4. Brisače i tečnost za pranje stakala.
+5. Svetla i kočnice.
+6. Grejanje i odmagljivanje stakala.
+
+Proveri i važeće propise o zimskoj opremi u Srbiji.`
+},
+{
+id:21,category:"Tehnologija",price:5,
+title:"Kako osloboditi memoriju na telefonu?",
+keywords:"iphone android prostor fotografije aplikacije storage",
+answer:`Kada ponestane prostora, prvo proveri šta zauzima najviše memorije.
+
+1. Obriši aplikacije koje ne koristiš.
+2. Pregledaj velike video-snimke.
+3. Ukloni nepotrebne preuzete datoteke.
+4. Očisti duplikate fotografija.
+5. Proveri prostor koji zauzimaju poruke i aplikacije.
+
+Pre brisanja važnih fotografija napravi rezervnu kopiju. Nemoj brisati sistemske datoteke.`
+},
+{
+id:22,category:"Tehnologija",price:10,
+title:"Kako zaštititi naloge na internetu?",
+keywords:"lozinka sifra haker sigurnost internet nalog",
+answer:`Zaštita naloga počinje dobrom lozinkom.
+
+1. Koristi jedinstvenu lozinku za svaki važan nalog.
+2. Uključi dvofaktorsku autentifikaciju.
+3. Ne otvaraj sumnjive linkove.
+4. Ne deli kodove za potvrdu sa drugima.
+5. Redovno proveravaj aktivne prijave.
+6. Ažuriraj telefon i aplikacije.
+
+Menjaj lozinku ako posumnjaš da je neko saznao tvoje podatke.`
+},
+{
+id:23,category:"Tehnologija",price:5,
+title:"Kako ubrzati spor telefon?",
+keywords:"telefon spor brzina android iphone aplikacije",
+answer:`Spor rad telefona može imati više uzroka.
+
+1. Restartuj uređaj.
+2. Oslobodi prostor u memoriji.
+3. Ažuriraj sistem i aplikacije.
+4. Zatvori aplikacije koje prave problem.
+5. Proveri stanje baterije.
+6. Ukloni nepotrebne aplikacije.
+
+Ako problem traje, napravi rezervnu kopiju podataka pre ozbiljnijih koraka kao što je vraćanje fabričkih podešavanja.`
+},
+{
+id:24,category:"Tehnologija",price:10,
+title:"Kako prepoznati lažnu internet stranicu?",
+keywords:"prevara phishing link internet kupovina sajt",
+answer:`Lažne stranice često pokušavaju da ukradu podatke ili novac.
+
+Obrati pažnju na:
+1. Neobičnu adresu sajta.
+2. Pravopisne greške i loš dizajn.
+3. Pritisak da odmah uneseš podatke.
+4. Nerealno povoljne ponude.
+5. Nedostatak podataka o prodavcu.
+
+HTTPS sam po sebi ne garantuje da je sajt pouzdan.
+
+Ne unosi podatke kartice ako nisi siguran kome ih daješ.`
+},
+{
+id:25,category:"Obrazovanje",price:5,
+title:"Kako bolje organizovati vreme za učenje?",
+keywords:"skola fakultet plan raspored ucenje koncentracija",
+answer:`Dobra organizacija učenja smanjuje stres.
+
+1. Napravi nedeljni raspored.
+2. Podeli gradivo na manje celine.
+3. Odredi konkretne ciljeve.
+4. Uči u kraćim blokovima uz pauze.
+5. Ponavljaj naučeno.
+6. Isključi obaveštenja koja ometaju koncentraciju.
+
+Najvažnije je da učiš redovno, umesto da sve ostavljaš za poslednji dan.`
+},
+{
+id:26,category:"Obrazovanje",price:10,
+title:"Kako napisati seminarski rad?",
+keywords:"seminarski skola fakultet tekst literatura rad",
+answer:`Seminarski rad treba da ima jasnu strukturu.
+
+1. Naslovnu stranu.
+2. Uvod i cilj rada.
+3. Glavni deo sa obrađenom temom.
+4. Zaključak.
+5. Spisak korišćene literature.
+
+Koristi pouzdane izvore i navedi odakle potiču informacije.
+
+Proveri pravila škole ili fakulteta za formatiranje, dužinu i citiranje.`
+},
+{
+id:27,category:"Pravo",price:15,
+title:"Šta proveriti pre potpisivanja ugovora o radu?",
+keywords:"ugovor zaposlenje plata poslodavac zakon posao",
+answer:`Pre potpisivanja ugovora pažljivo pročitaj sve odredbe.
+
+Proveri:
+1. Naziv poslodavca i radno mesto.
+2. Vrstu i trajanje ugovora.
+3. Iznos zarade i način isplate.
+4. Radno vreme i odmore.
+5. Probni rad, ako postoji.
+6. Otkazni rok i druga prava i obaveze.
+
+Traži primerak potpisanog ugovora.
+
+Ako neku odredbu ne razumeš, zatraži objašnjenje pre potpisivanja. Za spor ili pravnu nedoumicu obrati se stručnjaku.`
+},
+{
+id:28,category:"Pravo",price:15,
+title:"Kako podneti reklamaciju za kupljeni proizvod?",
+keywords:"potrosac reklamacija prodavnica garancija roba",
+answer:`Ako proizvod ima nedostatak, možeš podneti reklamaciju prodavcu.
+
+1. Pripremi dokaz o kupovini.
+2. Opiši nedostatak jasno i precizno.
+3. Podnesi reklamaciju prodavcu i sačuvaj potvrdu.
+4. Traži odgovor i postupanje u zakonskom roku.
+5. Sačuvaj svu komunikaciju.
+
+Prava i rokovi zavise od vrste kupovine i važećih propisa.
+
+Za detalje proveri zvanične informacije Ministarstva trgovine ili se obrati organizaciji za zaštitu potrošača.`
+},
+{
+id:29,category:"Svakodnevica",price:5,
+title:"Kako bolje organizovati svakodnevne obaveze?",
+keywords:"plan dan vreme organizacija obaveze rutina",
+answer:`Dobra organizacija dana pomaže da ne zaboraviš važne obaveze.
+
+1. Zapiši sve obaveze.
+2. Označi šta je najvažnije.
+3. Rasporedi zadatke po vremenu.
+4. Ostavi prostor za neplanirane situacije.
+5. Na kraju dana proveri šta je završeno.
+
+Nemoj praviti predugačku listu. Tri do pet glavnih zadataka često su dobar početak.`
+},
+{
+id:30,category:"Svakodnevica",price:10,
+title:"Kako bezbedno kupovati preko interneta?",
+keywords:"online kupovina dostava prodavac kartica prevara",
+answer:`Pre internet kupovine proveri prodavca i uslove.
+
+1. Proveri naziv i kontakt podatke prodavca.
+2. Pročitaj uslove isporuke i povraćaja.
+3. Proveri ukupnu cenu sa dostavom.
+4. Koristi pouzdane načine plaćanja.
+5. Sačuvaj potvrdu porudžbine.
+6. Ne šalji podatke kartice putem poruka.
+
+Proveri prava potrošača i uslove odustanka od kupovine prema važećim pravilima.
+
+Ako ponuda deluje predobro da bi bila istinita, dodatno je proveri.`
 }
 
-};
-
-const searchableQuestions = [
-{
-id: "q1",
-title: "Kako pronaći dodatni posao bez iskustva?",
-price: "5 RSD",
-keywords: "posao rad iskustvo zaposlenje dodatni"
-},
-{
-id: "q2",
-title: "Kako pravilno sastaviti CV?",
-price: "10 RSD",
-keywords: "cv biografija radna biografija zaposlenje"
-},
-{
-id: "q3",
-title: "Kako pokrenuti mali posao?",
-price: "15 RSD",
-keywords: "posao biznis firma preduzetnik zarada"
-},
-{
-id: "q4",
-title: "Kako smanjiti mesečne troškove?",
-price: "5 RSD",
-keywords: "novac troskovi racuni stednja"
-}
 ];
 
-function searchQuestions() {
+let currentList = questions;
+let currentQuestion = null;
+let currentMode = "all";
 
-const input = document.getElementById("searchInput");
-const results = document.getElementById("searchResults");
-const query = input.value.toLowerCase().trim();
-
-results.innerHTML = "";
-
-if (query.length === 0) {
-results.style.display = "none";
-return;
+function normalize(value) {
+  return value.toLocaleLowerCase("sr-Latn")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .replace(/đ/g,"dj")
+    .trim();
 }
 
-const matches = searchableQuestions.filter(item => {
-
-const searchableText =
-(item.title + " " + item.keywords).toLowerCase();
-
-return searchableText.includes(query);
-
-});
-
-results.style.display = "block";
-
-if (matches.length === 0) {
-results.innerHTML =
-'<div class="no-results">Nismo pronašli pitanje. Pokušaj sa drugim rečima.</div>';
-return;
+function getStored(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key) || "[]");
+  } catch(e) {
+    return [];
+  }
 }
 
-const label = document.createElement("div");
-label.className = "result-label";
-label.textContent = "PRONAĐENA PITANJA";
+function saveStored(key,value) {
+  try {
+    localStorage.setItem(key,JSON.stringify(value));
+  } catch(e) {
+    showToast("Čuvanje nije dostupno u ovom pregledaču.");
+  }
+}
 
-results.appendChild(label);
+function renderQuestions(list) {
+  const container = document.getElementById("questionList");
+  const empty = document.getElementById("emptyMessage");
+  container.innerHTML = "";
 
-matches.forEach(item => {
+  if(!list.length) {
+    empty.style.display = "block";
+    return;
+  }
 
-const result = document.createElement("div");
-result.className = "result-item";
+  empty.style.display = "none";
 
-const title = document.createElement("span");
-title.className = "result-title";
-title.textContent = item.title;
+  list.forEach(q => {
+    const favorites = getStored("odgovor_favorites");
+    const saved = favorites.includes(q.id);
 
-const price = document.createElement("span");
-price.className = "result-price";
-price.textContent = item.price;
+    const card = document.createElement("div");
+    card.className = "question-card";
 
-result.appendChild(title);
-result.appendChild(price);
+    const top = document.createElement("div");
+    top.className = "card-top";
 
-result.onclick = function() {
-openAnswer(item.id);
-};
+    const category = document.createElement("span");
+    category.className = "card-category";
+    category.textContent = q.category.toUpperCase();
 
-results.appendChild(result);
+    const favorite = document.createElement("button");
+    favorite.className = "favorite" + (saved ? " saved" : "");
+    favorite.textContent = saved ? "♥" : "♡";
+    favorite.setAttribute("aria-label","Sačuvaj pitanje");
+    favorite.onclick = () => toggleFavorite(q.id);
 
-});
+    top.append(category,favorite);
 
+    const title = document.createElement("p");
+    title.className = "card-title";
+    title.textContent = q.title;
+
+    const bottom = document.createElement("div");
+    bottom.className = "card-bottom";
+
+    const price = document.createElement("span");
+    price.className = "price";
+    price.textContent = q.price + " RSD";
+
+    const open = document.createElement("button");
+    open.className = "open-btn";
+    open.textContent = "Otvori odgovor";
+    open.onclick = () => openAnswer(q.id);
+
+    bottom.append(price,open);
+    card.append(top,title,bottom);
+    container.appendChild(card);
+  });
+}
+
+function setTab(active) {
+  ["allTab","popularTab","recentTab","favoriteTab"].forEach(id => {
+    document.getElementById(id).classList.toggle("active",id === active);
+  });
+}
+
+function showAll() {
+  currentMode = "all";
+  currentList = questions;
+  document.getElementById("listHeading").textContent = "Sva pitanja";
+  setTab("allTab");
+  clearCategory();
+  renderQuestions(currentList);
+}
+
+function showPopular() {
+  currentMode = "popular";
+  currentList = questions.filter(q => q.popular);
+  document.getElementById("listHeading").textContent = "Popularna pitanja";
+  setTab("popularTab");
+  clearCategory();
+  renderQuestions(currentList);
+}
+
+function showRecent() {
+  currentMode = "recent";
+  const recent = getStored("odgovor_recent");
+  currentList = recent.map(id => questions.find(q => q.id === id)).filter(Boolean);
+  document.getElementById("listHeading").textContent = "Nedavno otvorena pitanja";
+  setTab("recentTab");
+  clearCategory();
+  renderQuestions(currentList);
+}
+
+function showFavorites() {
+  currentMode = "favorites";
+  const favorites = getStored("odgovor_favorites");
+  currentList = favorites.map(id => questions.find(q => q.id === id)).filter(Boolean);
+  document.getElementById("listHeading").textContent = "Omiljena pitanja";
+  setTab("favoriteTab");
+  clearCategory();
+  renderQuestions(currentList);
+  document.getElementById("questionList").scrollIntoView({behavior:"smooth"});
+}
+
+function clearCategory() {
+  document.querySelectorAll(".category").forEach(b => b.classList.remove("active"));
+}
+
+function filterCategory(category) {
+  currentMode = "category";
+  currentList = questions.filter(q => q.category === category);
+  document.getElementById("listHeading").textContent = category + " – pitanja";
+  setTab("");
+  clearCategory();
+  document.querySelectorAll(".category").forEach(b => {
+    if(b.textContent.includes(category)) b.classList.add("active");
+  });
+  renderQuestions(currentList);
+  document.getElementById("listHeading").scrollIntoView({behavior:"smooth"});
+}
+
+function toggleFavorite(id) {
+  let favorites = getStored("odgovor_favorites");
+
+  if(favorites.includes(id)) {
+    favorites = favorites.filter(x => x !== id);
+    showToast("Pitanje je uklonjeno iz omiljenih.");
+  } else {
+    favorites.push(id);
+    showToast("Pitanje je sačuvano u omiljena.");
+  }
+
+  saveStored("odgovor_favorites",favorites);
+  refreshCurrentList();
+}
+
+function refreshCurrentList() {
+  if(currentMode === "favorites") showFavorites();
+  else if(currentMode === "recent") showRecent();
+  else renderQuestions(currentList);
 }
 
 function openAnswer(id) {
+  const q = questions.find(item => item.id === id);
+  if(!q) return;
 
-const answer = answers[id];
+  currentQuestion = q;
 
-if (!answer) return;
+  document.getElementById("answerCategory").textContent = q.category.toUpperCase();
+  document.getElementById("answerTitle").textContent = q.title;
+  document.getElementById("answerText").textContent = q.answer;
+  document.getElementById("answerView").style.display = "block";
 
-document.getElementById("answerTitle").textContent = answer.title;
-document.getElementById("answerText").textContent = answer.text;
-document.getElementById("answerBox").style.display = "block";
+  let recent = getStored("odgovor_recent");
+  recent = [id,...recent.filter(x => x !== id)].slice(0,10);
+  saveStored("odgovor_recent",recent);
 
-document.getElementById("searchResults").style.display = "none";
-
-document.getElementById("answerBox").scrollIntoView({
-behavior: "smooth",
-block: "start"
-});
-
+  document.getElementById("answerView").scrollIntoView({behavior:"smooth"});
+  updateAnswerFavoriteButton();
 }
 
 function closeAnswer() {
-
-document.getElementById("answerBox").style.display = "none";
-
+  document.getElementById("answerView").style.display = "none";
 }
+
+function toggleCurrentFavorite() {
+  if(currentQuestion) toggleFavorite(currentQuestion.id);
+  updateAnswerFavoriteButton();
+}
+
+function updateAnswerFavoriteButton() {
+  const btn = document.querySelector("#answerView .answer-actions button:nth-child(2)");
+  if(!currentQuestion || !btn) return;
+  const saved = getStored("odgovor_favorites").includes(currentQuestion.id);
+  btn.textContent = saved ? "♥ Sačuvano" : "♡ Sačuvaj";
+}
+
+async function shareAnswer() {
+  if(!currentQuestion) return;
+
+  const text = currentQuestion.title + "\n\n" +
+    currentQuestion.answer + "\n\nODGOVOR+";
+
+  if(navigator.share) {
+    try {
+      await navigator.share({title:currentQuestion.title,text});
+    } catch(e) {}
+  } else {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast("Odgovor je kopiran.");
+    } catch(e) {
+      showToast("Deljenje nije podržano u ovom pregledaču.");
+    }
+  }
+}
+
+function searchQuestions() {
+  const input = document.getElementById("searchInput");
+  const results = document.getElementById("searchResults");
+  const query = normalize(input.value);
+  results.innerHTML = "";
+
+  if(!query) {
+    results.style.display = "none";
+    return;
+  }
+
+  const words = query.split(/\s+/).filter(Boolean);
+
+  const matches = questions.map(q => {
+    const text = normalize(q.title + " " + q.keywords + " " + q.category);
+    const score = words.reduce((total,word) => {
+      if(normalize(q.title).includes(word)) return total + 3;
+      if(text.includes(word)) return total + 1;
+      return total;
+    },0);
+    return {q,score};
+  }).filter(x => x.score > 0)
+    .sort((a,b) => b.score - a.score)
+    .slice(0,7);
+
+  results.style.display = "block";
+
+  if(!matches.length) {
+    results.innerHTML = '<div class="no-results">Nema pronađenih pitanja. Probaj drugu reč.</div>';
+    return;
+  }
+
+  const label = document.createElement("div");
+  label.className = "result-label";
+  label.textContent = "PRONAĐENA PITANJA";
+  results.appendChild(label);
+
+  matches.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "result-item";
+
+    const title = document.createElement("span");
+    title.className = "result-title";
+    title.textContent = item.q.title;
+
+    const price = document.createElement("span");
+    price.className = "result-price";
+    price.textContent = item.q.price + " RSD";
+
+    row.append(title,price);
+    row.onclick = () => {
+      results.style.display = "none";
+      input.value = "";
+      openAnswer(item.q.id);
+    };
+    results.appendChild(row);
+  });
+}
+
+document.addEventListener("click",function(e) {
+  const area = document.querySelector(".search-area");
+  if(area && !area.contains(e.target)) {
+    document.getElementById("searchResults").style.display = "none";
+  }
+});
+
+document.getElementById("suggestForm").addEventListener("submit",function(e) {
+  e.preventDefault();
+
+  const question = document.getElementById("suggestQuestion").value.trim();
+  const details = document.getElementById("suggestDetails").value.trim();
+
+  if(question.length < 5) {
+    showToast("Napiši malo detaljnije pitanje.");
+    return;
+  }
+
+  const suggestions = getStored("odgovor_suggestions");
+  suggestions.push({
+    question,
+    details,
+    date:new Date().toISOString()
+  });
+
+  saveStored("odgovor_suggestions",suggestions);
+
+  this.reset();
+  showToast("Predlog je sačuvan na ovom uređaju.");
+});
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.style.display = "block";
+
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => {
+    toast.style.display = "none";
+  },2800);
+}
+
+showAll();
 
 </script>
 
