@@ -3,1081 +3,571 @@
 <html lang="sr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1220">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
 <title>ODGOVOR+ | Pravi odgovor za svaki problem</title>
-
+<meta name="description" content="ODGOVOR+ - praktični odgovori, vodiči i rešenja korak po korak.">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root {
-  --bg:#09111e;
-  --panel:#111e30;
-  --panel2:#192a41;
-  --gold:#e9bd69;
-  --gold2:#f6d99c;
+  --bg:#0b1220;
+  --panel:#121e30;
+  --panel2:#18263b;
+  --gold:#e8b85b;
   --text:#f4f6fa;
-  --muted:#a6b2c3;
-  --border:#293b53;
-  --green:#65d5a5;
-  --font:16px;
+  --muted:#9aa9bd;
+  --line:#26364c;
+  --green:#45c48a;
+  --red:#ff7777;
 }
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
-body {
-  margin:0;
-  background:
-    radial-gradient(ellipse at 50% -20%,#1d304b 0%,transparent 55%),
-    var(--bg);
-  color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
-  font-size:var(--font);
-  line-height:1.65;
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;line-height:1.55;
 }
-button,input,select {font:inherit}
-button {cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible {
-  outline:2px solid var(--gold);
-  outline-offset:3px;
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{
+  position:sticky;top:0;z-index:10;
+  background:rgba(11,18,32,.96);
+  border-bottom:1px solid var(--line);
+  padding:13px 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;backdrop-filter:blur(12px);
 }
-header {
-  position:sticky;
-  top:0;
-  z-index:20;
-  background:rgba(10,19,32,.94);
-  backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--border);
+.logo{font-size:23px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--gold)}
+.header-actions{display:flex;gap:8px;align-items:center}
+.container{max-width:1050px;margin:auto;padding:25px 17px 70px}
+.hero{text-align:center;padding:42px 10px 30px}
+.hero h1{font-size:clamp(32px,7vw,54px);line-height:1.1;margin:0 0 14px}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);max-width:570px;margin:0 auto 22px}
+.search{
+  display:flex;gap:8px;max-width:650px;margin:auto;
 }
-.header-inner {
-  max-width:1150px;
-  margin:auto;
-  padding:13px 20px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
+input,textarea,select{
+  background:#0d1828;color:var(--text);
+  border:1px solid var(--line);border-radius:12px;
+  padding:13px;width:100%;outline:none;
 }
-.logo {
-  font-size:24px;
-  font-weight:900;
-  letter-spacing:1.2px;
-  color:white;
-  cursor:pointer;
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+.btn{
+  border:0;border-radius:11px;padding:11px 15px;
+  background:var(--gold);color:#171717;font-weight:800;
 }
-.logo span {color:var(--gold)}
-.header-actions {display:flex;gap:7px;align-items:center}
-.small-btn {
-  border:1px solid var(--border);
-  color:var(--text);
-  background:var(--panel);
-  padding:9px 12px;
-  border-radius:10px;
+.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn.danger{background:#49252b;color:#ffd9d9}
+.btn.small{padding:8px 11px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.section-title{margin:30px 0 13px;font-size:21px}
+.categories{display:flex;flex-wrap:wrap;gap:8px}
+.category{
+  background:var(--panel);border:1px solid var(--line);
+  color:var(--text);padding:9px 13px;border-radius:30px;
 }
-.small-btn:hover {border-color:var(--gold);color:var(--gold)}
-main {max-width:1100px;margin:auto;padding:25px 18px 75px}
-.hero {
-  text-align:center;
-  padding:52px 10px 38px;
+.category.active{background:var(--gold);color:#171717;border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:17px;min-width:0;
 }
-.eyebrow {
-  color:var(--gold);
-  font-size:12px;
-  letter-spacing:2px;
-  font-weight:bold;
+.card h3{margin:0 0 8px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:15px}
+.tag{font-size:12px;color:var(--gold)}
+.hidden{display:none!important}
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:17px;padding:20px;margin-top:18px;
 }
-h1 {
-  font-size:clamp(34px,7vw,58px);
-  line-height:1.1;
-  margin:15px 0;
-  letter-spacing:-1.5px;
+.back{margin-bottom:15px}
+.answer{white-space:pre-line;color:#dce5f1}
+.answer h3{color:var(--gold)}
+.steps{padding-left:21px}
+.steps li{margin:9px 0}
+.muted{color:var(--muted)}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.modal{
+  position:fixed;inset:0;background:#000b;z-index:30;
+  display:flex;align-items:center;justify-content:center;padding:15px;
 }
-.gold {color:var(--gold)}
-.hero p {
-  color:var(--muted);
-  max-width:610px;
-  margin:0 auto 27px;
+.modal-box{
+  width:min(430px,100%);background:var(--panel);
+  border:1px solid var(--line);border-radius:18px;padding:22px;
 }
-.search-wrap {max-width:690px;margin:auto;position:relative}
-.search-wrap input {
-  width:100%;
-  padding:18px 20px 18px 48px;
-  color:white;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:15px;
-  outline:none;
-  box-shadow:0 12px 35px #0003;
-}
-.search-wrap input:focus {border-color:var(--gold)}
-.search-icon {
-  position:absolute;
-  left:17px;
-  top:13px;
-  font-size:21px;
-  color:var(--gold);
-}
-.suggestions {
-  position:absolute;
-  top:calc(100% + 8px);
-  left:0;right:0;
-  z-index:15;
-  background:var(--panel2);
-  border:1px solid var(--border);
-  border-radius:13px;
-  overflow:hidden;
-  text-align:left;
-  box-shadow:0 15px 35px #0008;
-}
-.suggestion {
-  display:block;
-  width:100%;
-  text-align:left;
-  padding:13px 16px;
-  background:none;
-  border:0;
-  color:var(--text);
-  border-bottom:1px solid var(--border);
-}
-.suggestion:hover {background:#293d58}
-.section-heading {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  margin:34px 0 15px;
-}
-.section-heading h2 {font-size:21px;margin:0}
-.muted {color:var(--muted)}
-.categories {display:flex;gap:9px;flex-wrap:wrap}
-.chip {
-  padding:9px 15px;
-  border-radius:30px;
-  border:1px solid var(--border);
-  background:var(--panel);
-  color:var(--text);
-}
-.chip.active,.chip:hover {
-  background:var(--gold);
-  color:#171717;
-  border-color:var(--gold);
-}
-.cards {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-  gap:14px;
-}
-.question-card {
-  width:100%;
-  text-align:left;
-  color:var(--text);
-  background:linear-gradient(145deg,#17273c,#101b2c);
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:18px;
-  min-height:142px;
-  transition:.18s;
-}
-.question-card:hover {
-  border-color:var(--gold);
-  transform:translateY(-3px);
-}
-.card-category {
-  color:var(--gold);
-  font-size:11px;
-  font-weight:bold;
-  text-transform:uppercase;
-  letter-spacing:1px;
-}
-.card-title {font-weight:bold;margin:9px 0 12px;line-height:1.4}
-.card-bottom {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  color:var(--muted);
-  font-size:12px;
-}
-.heart {
-  background:none;
-  border:0;
-  color:var(--gold);
-  font-size:21px;
-  padding:0 5px;
-}
-.panel {
-  background:linear-gradient(145deg,#142238,#101a2a);
-  border:1px solid var(--border);
-  border-radius:19px;
-  padding:24px;
-  margin-top:18px;
-  box-shadow:0 15px 40px #0002;
-}
-.hidden {display:none!important}
-.back {
-  border:0;
-  background:none;
-  color:var(--gold);
-  padding:7px 0 15px;
-  font-weight:bold;
-}
-.answer-title {
-  font-size:clamp(25px,5vw,36px);
-  line-height:1.25;
-  margin:8px 0 13px;
-}
-.actions {display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
-.primary,.secondary {
-  border-radius:11px;
-  padding:12px 17px;
-  font-weight:bold;
-}
-.primary {
-  background:linear-gradient(135deg,var(--gold2),var(--gold));
-  color:#191919;
-  border:0;
-}
-.primary:hover {filter:brightness(1.08)}
-.secondary {
-  background:var(--panel2);
-  border:1px solid var(--border);
-  color:var(--text);
-}
-.secondary:hover {border-color:var(--gold)}
-.answer-content {margin-top:20px;white-space:pre-line}
-.answer-content h3 {color:var(--gold);margin-top:24px}
-.answer-content li {margin:9px 0}
-.step-box {
-  background:var(--panel2);
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:20px;
-  margin:18px 0;
-}
-.step-label {
-  color:var(--gold);
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:1.5px;
-}
-.step-box h3 {font-size:21px;line-height:1.35;margin:8px 0}
-.options {display:grid;gap:10px;margin-top:17px}
-.option {
-  width:100%;
-  text-align:left;
-  color:white;
-  background:#233750;
-  border:1px solid #3a506b;
-  border-radius:12px;
-  padding:14px 16px;
-}
-.option:hover {border-color:var(--gold);background:#2c4562}
-.progress {
-  height:6px;
-  background:#293a50;
-  border-radius:20px;
-  overflow:hidden;
-  margin:17px 0;
-}
-.progress div {
-  height:100%;
-  background:var(--gold);
-  transition:width .2s;
-}
-.notice {
-  padding:13px 15px;
-  margin:17px 0;
-  border-left:3px solid var(--gold);
-  background:#332e22;
-  color:#f4dfb7;
-  border-radius:5px;
-  font-size:14px;
-}
-.input-field {
-  width:100%;
-  padding:13px 14px;
-  border-radius:10px;
-  color:white;
-  background:#0b1524;
-  border:1px solid var(--border);
-  margin:7px 0 14px;
-}
-.settings-row {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  padding:16px 0;
-  border-bottom:1px solid var(--border);
-}
-.settings-row:last-child {border-bottom:0}
-.empty {
-  color:var(--muted);
-  padding:20px 5px;
-  text-align:center;
-}
-footer {
-  text-align:center;
-  border-top:1px solid var(--border);
-  padding:28px 15px;
-  color:var(--muted);
-  font-size:13px;
-}
-footer b {color:var(--gold)}
-@media(max-width:600px) {
-  .header-inner {padding:11px 12px}
-  .logo {font-size:20px}
-  .header-actions {gap:5px}
-  .small-btn {padding:8px 9px;font-size:13px}
-  main {padding:15px 13px 55px}
-  .hero {padding:38px 0 25px}
-  .panel {padding:17px}
-  .cards {grid-template-columns:1fr}
-  .question-card {min-height:unset}
-  .settings-row {align-items:flex-start}
+.modal-box h2{margin-top:0}
+.modal-box input{margin:7px 0}
+.notice{font-size:13px;color:var(--muted);min-height:22px;margin:8px 0}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:var(--panel2);padding:15px;border-radius:13px}
+.stat strong{display:block;font-size:27px;color:var(--gold)}
+footer{text-align:center;color:var(--muted);padding:30px 10px;border-top:1px solid var(--line)}
+@media(max-width:650px){
+ .grid{grid-template-columns:1fr}
+ header{padding:11px 13px}
+ .logo{font-size:20px}
+ .header-actions .btn{padding:9px;font-size:12px}
+ .search{flex-direction:column}
+ .hero{padding-top:30px}
 }
 </style>
 </head>
-
 <body>
+
 <header>
-  <div class="header-inner">
-    <div class="logo" onclick="goHome()">ODGOVOR<span>+</span></div>
-    <div class="header-actions">
-      <button class="small-btn" onclick="showFavorites()" aria-label="Omiljena pitanja">♥</button>
-      <button class="small-btn" onclick="showHistory()">Istorija</button>
-      <button class="small-btn" onclick="showSettings()">⚙ Podešavanja</button>
-    </div>
+  <div class="logo">ODGOVOR<span>+</span></div>
+  <div class="header-actions">
+    <button class="btn secondary small" onclick="showSaved()">Sačuvano</button>
+    <button class="btn small" id="accountButton" onclick="openAuth()">Prijava</button>
   </div>
 </header>
 
-<main>
-<section id="home">
-  <div class="hero">
-    <div class="eyebrow">JASNO · PRAKTIČNO · KORAK PO KORAK</div>
-    <h1>Pravi odgovor za<br><span class="gold">svaki problem.</span></h1>
-    <p>Pronađi rešenje, odgovori na kratka potpitanja i dobij uputstvo prilagođeno svojoj situaciji.</p>
-    <div class="search-wrap">
-      <span class="search-icon">⌕</span>
-      <input id="search" type="search" placeholder="Šta želiš da saznaš?" autocomplete="off">
-      <div id="suggestions" class="suggestions hidden"></div>
-    </div>
-  </div>
-
-  <div class="section-heading">
-    <h2>Istraži kategorije</h2>
-  </div>
-  <div id="categories" class="categories"></div>
-
-  <div class="section-heading">
-    <h2 id="listTitle">Popularna pitanja</h2>
-    <span class="muted" id="resultCount"></span>
-  </div>
-  <div id="questionList" class="cards"></div>
-
-  <div class="panel">
-    <h3>Ne pronalaziš odgovor?</h3>
-    <p class="muted">Pošalji predlog pitanja koje želiš da dodamo na ODGOVOR+.</p>
-    <input id="proposal" class="input-field" placeholder="Napiši svoje pitanje...">
-    <button class="primary" onclick="sendProposal()">Pošalji predlog →</button>
-    <p class="muted" style="font-size:12px">Predlog se trenutno čuva samo na ovom uređaju.</p>
-  </div>
-</section>
-
-<section id="answerPage" class="hidden">
-  <button class="back" onclick="goHome()">← Nazad na pitanja</button>
-  <div class="panel">
-    <div class="card-category" id="answerCategory"></div>
-    <h2 class="answer-title" id="answerTitle"></h2>
-    <div class="actions">
-      <button class="secondary" id="favoriteButton" onclick="toggleCurrentFavorite()">♡ Sačuvaj</button>
-      <button class="secondary" onclick="shareCurrent()">↗ Podeli</button>
-    </div>
-    <div id="answerArea"></div>
-  </div>
-</section>
-
-<section id="settingsPage" class="hidden">
-  <button class="back" onclick="goHome()">← Nazad na početnu</button>
-  <div class="panel">
-    <div class="card-category">PERSONALIZACIJA</div>
-    <h2>Podešavanja</h2>
-    <p class="muted">Prilagodi izgled sajta svojim potrebama.</p>
-
-    <div class="settings-row">
-      <div>
-        <b>Veličina slova</b>
-        <div class="muted">Povećaj ili smanji tekst</div>
-      </div>
-      <div class="actions" style="margin:0">
-        <button class="secondary" onclick="changeFont(-1)">A−</button>
-        <button class="secondary" onclick="changeFont(1)">A+</button>
+<main class="container">
+  <section id="home">
+    <div class="hero">
+      <h1>Pravi odgovor za <span>svaki problem.</span></h1>
+      <p>Praktična rešenja, jasna objašnjenja i vodiči korak po korak.</p>
+      <div class="search">
+        <input id="searchInput" placeholder="Šta te zanima? Na primer: memorija telefona..." oninput="renderQuestions()">
+        <button class="btn" onclick="renderQuestions()">Pretraži</button>
       </div>
     </div>
-    <div class="settings-row">
-      <b>Trenutna veličina</b>
-      <span id="fontValue">16 px</span>
-    </div>
-    <div class="settings-row">
-      <div>
-        <b>Jači kontrast</b>
-        <div class="muted">Naglašenije boje i ivice</div>
-      </div>
-      <button class="secondary" id="contrastButton" onclick="toggleContrast()">Isključen</button>
-    </div>
-    <div class="settings-row">
-      <div>
-        <b>Vrati početna podešavanja</b>
-        <div class="muted">Veličina teksta i kontrast</div>
-      </div>
-      <button class="secondary" onclick="resetSettings()">Resetuj</button>
-    </div>
-  </div>
-</section>
 
-<section id="savedPage" class="hidden">
-  <button class="back" onclick="goHome()">← Nazad na početnu</button>
-  <div class="panel">
-    <div class="card-category">TVOJA BIBLIOTEKA</div>
-    <h2 id="savedTitle">Omiljena pitanja</h2>
-    <div id="savedList" class="cards"></div>
-  </div>
-</section>
+    <h2 class="section-title">Izaberi oblast</h2>
+    <div class="categories" id="categories"></div>
+
+    <h2 class="section-title">Popularna pitanja</h2>
+    <div class="grid" id="questionList"></div>
+
+    <section class="panel">
+      <h2>Treba ti dodatna pomoć?</h2>
+      <p class="muted">Izaberi pitanje i prati uputstva. Ako ne pronađeš odgovor, možeš nam poslati predlog za novu temu.</p>
+      <button class="btn" onclick="showSuggestion()">Predloži pitanje</button>
+    </section>
+  </section>
+
+  <section id="detail" class="hidden">
+    <button class="btn secondary back" onclick="goHome()">← Nazad na pitanja</button>
+    <div class="panel">
+      <div class="tag" id="detailCategory"></div>
+      <h1 id="detailTitle"></h1>
+      <div class="answer" id="detailAnswer"></div>
+      <div id="guideArea"></div>
+      <div class="row" style="margin-top:20px">
+        <button class="btn secondary" id="favoriteButton" onclick="toggleFavorite()">☆ Sačuvaj pitanje</button>
+        <button class="btn secondary" onclick="copyAnswer()">Kopiraj odgovor</button>
+      </div>
+      <p class="notice" id="detailNotice"></p>
+    </div>
+  </section>
+
+  <section id="savedSection" class="hidden">
+    <button class="btn secondary back" onclick="goHome()">← Nazad</button>
+    <h1>Sačuvana pitanja</h1>
+    <div id="savedList" class="grid"></div>
+  </section>
+
+  <section id="suggestionSection" class="hidden">
+    <button class="btn secondary back" onclick="goHome()">← Nazad</button>
+    <div class="panel">
+      <h2>Predloži novo pitanje</h2>
+      <p class="muted">Napiši šta bi želeo da pronađeš na ODGOVOR+.</p>
+      <textarea id="suggestionText" rows="4" placeholder="Napiši predlog..."></textarea>
+      <button class="btn" style="margin-top:10px" onclick="sendSuggestion()">Pošalji predlog</button>
+      <p class="notice" id="suggestionNotice"></p>
+    </div>
+  </section>
+
+  <section id="adminSection" class="hidden">
+    <button class="btn secondary back" onclick="goHome()">← Nazad</button>
+    <h1>Administracija</h1>
+    <div class="panel">
+      <h2>Statistika sajta</h2>
+      <div class="stat-grid" id="statsGrid">
+        <div class="stat">Učitavanje...</div>
+      </div>
+      <button class="btn secondary" style="margin-top:12px" onclick="loadAdmin()">Osveži statistiku</button>
+      <p class="notice" id="adminNotice"></p>
+    </div>
+    <div class="panel">
+      <h2>Administratorski nalog</h2>
+      <p class="muted">Ovaj deo je dostupan samo nalogu kome je u Supabase bazi dodeljena uloga admin.</p>
+    </div>
+  </section>
 </main>
 
-<footer>
-  <b>ODGOVOR+</b> © 2026<br>
-  Znanje koje rešava svakodnevne probleme.
-</footer>
+<footer>© 2026 ODGOVOR+ · Pravi odgovor za svaki problem.</footer>
+
+<div class="modal hidden" id="authModal">
+  <div class="modal-box">
+    <div class="row">
+      <h2 id="authTitle">Prijava</h2>
+      <button class="btn secondary small" onclick="closeAuth()" style="flex:0">✕</button>
+    </div>
+    <input id="authName" placeholder="Ime i prezime" class="hidden">
+    <input id="authEmail" type="email" placeholder="Email adresa">
+    <input id="authPassword" type="password" placeholder="Lozinka">
+    <button class="btn" id="authSubmit" style="width:100%;margin-top:10px" onclick="submitAuth()">Prijavi se</button>
+    <p class="notice" id="authNotice"></p>
+    <p class="muted" id="authSwitch" style="font-size:13px">
+      Nemaš nalog? <a href="#" onclick="setAuthMode('signup');return false">Registruj se</a>
+    </p>
+    <p class="muted" style="font-size:13px">
+      <a href="#" onclick="resetPassword();return false">Zaboravljena lozinka?</a>
+    </p>
+  </div>
+</div>
 
 <script>
-"use strict";
+// UBACI SVOJE PODATKE IZ SUPABASE:
+const SUPABASE_URL = "OVDE_UNESI_PROJECT_URL";
+const SUPABASE_PUBLISHABLE_KEY = "OVDE_UNESI_PUBLISHABLE_KEY";
 
-/* PODACI */
+const supabaseReady =
+  SUPABASE_URL.startsWith("https://") &&
+  !SUPABASE_PUBLISHABLE_KEY.startsWith("OVDE_");
 
-const categories = [
-  "Sve","Posao","Novac","Kuća","Automobili",
-  "Tehnologija","Obrazovanje","Pravo","Svakodnevica"
-];
+const db = supabaseReady
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+  : null;
 
 const questions = [
-{id:1,c:"Tehnologija",q:"Kako da oslobodim memoriju na telefonu?",keywords:"memorija prostor telefon pun storage iphone android",intro:"Prvo ćemo utvrditi koji telefon koristiš i šta zauzima najviše prostora.",flow:"phone"},
-{id:2,c:"Automobili",q:"Koliko moj automobil troši goriva?",keywords:"potrošnja goriva benzin dizel auto koliko troši",intro:"Potrošnja zavisi od motora, godišta i načina vožnje.",flow:"fuel"},
-{id:3,c:"Tehnologija",q:"Kako da ubrzam spor telefon?",keywords:"telefon spor koči ubrzati",answer:"1. Restartuj telefon.\n2. Proveri da li je memorija skoro puna.\n3. Ažuriraj sistem i aplikacije.\n4. Ukloni aplikacije koje ne koristiš.\n5. Proveri da li neka aplikacija troši mnogo resursa.\n\nAko se telefon i dalje usporava, proveri stanje baterije i dostupna ažuriranja."},
-{id:4,c:"Tehnologija",q:"Kako da povežem telefon sa televizorom?",keywords:"telefon tv povezivanje ekran cast hdmi",answer:"1. Proveri da li telefon i televizor podržavaju bežično povezivanje.\n2. Poveži oba uređaja na istu Wi-Fi mrežu.\n3. Na telefonu otvori opciju Screen Mirroring, Cast ili Smart View.\n4. Izaberi televizor sa liste.\n\nNaziv opcije zavisi od proizvođača telefona i televizora."},
-{id:5,c:"Tehnologija",q:"Kako da napravim rezervnu kopiju fotografija?",keywords:"backup slike fotografije google photos icloud",answer:"Na iPhone-u koristi iCloud Photos, a na Androidu Google Photos.\n\n1. Poveži telefon na Wi-Fi.\n2. Otvori odgovarajuću aplikaciju.\n3. Pronađi podešavanje rezervne kopije.\n4. Uključi sinhronizaciju.\n5. Sačekaj da se fotografije otpreme.\n\nProveri da li je kopiranje završeno pre nego što brišeš fotografije sa uređaja."},
-{id:6,c:"Tehnologija",q:"Kako da zaštitim svoje naloge?",keywords:"lozinka sigurnost nalog zaštita",answer:"Koristi jedinstvenu lozinku za svaki važan nalog. Uključi dvofaktorsku autentifikaciju, ažuriraj aplikacije i nikada ne šalji kodove za prijavu drugim osobama."},
-{id:7,c:"Automobili",q:"Kako da proverim pritisak u gumama?",keywords:"gume pritisak vazduh automobil",answer:"1. Pogledaj preporučeni pritisak na nalepnici vozila ili u uputstvu.\n2. Proveru radi kada su gume hladne.\n3. Koristi merač pritiska.\n4. Dopumpaj ili ispusti vazduh do propisane vrednosti.\n5. Proveri sve četiri gume i rezervni točak ako postoji.\n\nNemoj koristiti jednu univerzalnu vrednost za sve automobile."},
-{id:8,c:"Automobili",q:"Zašto automobil teško pali?",keywords:"auto teško pali akumulator anlaser",answer:"Mogući uzroci su slab akumulator, problem sa starterom, dovodom goriva ili paljenjem. Obrati pažnju na zvuk pri pokušaju startovanja. Ako se problem ponavlja, potreban je pregled kod auto-električara ili mehaničara."},
-{id:9,c:"Automobili",q:"Kada treba promeniti ulje u motoru?",keywords:"motorno ulje servis zamena",answer:"Interval zavisi od motora, vrste ulja i preporuke proizvođača. Proveri servisnu knjižicu. Redovno proveravaj nivo ulja i nikada ne ignoriši upozorenje za pritisak ulja."},
-{id:10,c:"Automobili",q:"Šta znači kada se upali lampica na tabli?",keywords:"lampica instrument tabla upozorenje auto",answer:"Boja i simbol su važni. Crvena upozorenja često zahtevaju bezbedno zaustavljanje i proveru. Žuta upozoravaju na kvar ili potrebu za servisom. Proveri uputstvo vozila i nemoj nastavljati vožnju ako postoji ozbiljno upozorenje."},
-{id:11,c:"Automobili",q:"Kako da smanjim potrošnju goriva?",keywords:"štednja goriva ekonomična vožnja",answer:"Održavaj pravilan pritisak u gumama, izbegavaj nagla ubrzanja i kočenja, ne nosi nepotreban teret i redovno servisiraj vozilo. Na otvorenom putu vozi ujednačeno i po propisima."},
-{id:12,c:"Posao",q:"Kako da napišem dobar CV?",keywords:"biografija posao radna biografija",answer:"CV treba da sadrži kontakt, radno iskustvo, obrazovanje, veštine i vozačku dozvolu ako je relevantna. Navedi konkretne poslove i odgovornosti. Prilagodi CV radnom mestu za koje konkurišeš."},
-{id:13,c:"Posao",q:"Kako da se pripremim za razgovor za posao?",keywords:"intervju razgovor zaposlenje",answer:"Istraži firmu, pročitaj oglas, pripremi kratak opis svog iskustva i razmisli o primerima iz prethodnog rada. Dođi na vreme i postavljaj pitanja o radnom vremenu, zaradi, ugovoru i obavezama."},
-{id:14,c:"Posao",q:"Kako da tražim veću platu?",keywords:"povišica plata pregovor",answer:"Pripremi argumente: rezultate, dodatne odgovornosti i iskustvo. Razgovaraj mirno i konkretno. Predloži iznos ili raspon i pitaj kada možeš očekivati odgovor."},
-{id:15,c:"Posao",q:"Šta treba da proverim pre potpisivanja ugovora?",keywords:"ugovor posao zaposlenje prava",answer:"Proveri naziv radnog mesta, zaradu, radno vreme, trajanje ugovora, probni rad, otkazni rok, odmore i dodatke. Traži primerak ugovora i razjašnjenje svega što ti nije jasno."},
-{id:16,c:"Novac",q:"Kako da napravim mesečni budžet?",keywords:"budžet troškovi štednja novac",answer:"Zapiši mesečne prihode. Zatim odvoji obavezne troškove, hranu, prevoz i ostale izdatke. Odredi realan iznos za štednju i prati potrošnju tokom meseca."},
-{id:17,c:"Novac",q:"Kako da počnem da štedim?",keywords:"štednja novac ušteda",answer:"Odredi konkretan cilj. Odmah nakon prihoda odvoji manji iznos za štednju. Prati sitne troškove i izbegavaj kupovine koje nisu neophodne."},
-{id:18,c:"Novac",q:"Kako da izračunam kamatu na kredit?",keywords:"kredit kamata rata",answer:"Za obračun su potrebni iznos kredita, nominalna i efektivna kamatna stopa, rok otplate i način obračuna. Uporedi ukupnu sumu koju vraćaš, a ne samo mesečnu ratu."},
-{id:19,c:"Novac",q:"Kako da smanjim mesečne troškove?",keywords:"računi ušteda troškovi",answer:"Pregledaj račune, pretplate, telefon, internet, prevoz i kupovinu hrane. Otkazivanje neiskorišćenih pretplata i planiranje kupovine često donose prve uštede."},
-{id:20,c:"Kuća",q:"Kako da smanjim potrošnju struje?",keywords:"struja račun električna energija",answer:"Koristi LED sijalice, isključuj uređaje koje ne koristiš, pravilno podešavaj grejanje i hlađenje i proveri potrošnju velikih uređaja. Grejalice velike snage mogu značajno povećati račun."},
-{id:21,c:"Kuća",q:"Kako da očistim veš mašinu?",keywords:"veš mašina čišćenje bubanj",answer:"1. Očisti fioku za deterdžent.\n2. Očisti gumenu zaptivku.\n3. Proveri i očisti filter prema uputstvu.\n4. Pokreni program za čišćenje mašine ako postoji.\n\nNe mešaj različita hemijska sredstva."},
-{id:22,c:"Kuća",q:"Kako da uklonim neprijatan miris iz frižidera?",keywords:"frižider miris čišćenje",answer:"Izvadi hranu, proveri rokove, očisti police blagim sredstvom i osuši unutrašnjost. Proveri odvod kondenzata i posudu za vodu ako su dostupni prema uputstvu."},
-{id:23,c:"Kuća",q:"Kako da okrečim sobu?",keywords:"krečenje zid farbanje",answer:"Zaštiti pod i nameštaj, popravi pukotine, očisti zidove, nanesi odgovarajući prajmer ako je potreban, a zatim boju u slojevima prema uputstvu proizvođača."},
-{id:24,c:"Obrazovanje",q:"Kako da lakše zapamtim gradivo?",keywords:"učenje pamćenje škola",answer:"Uči u kraćim blokovima. Posle čitanja zatvori knjigu i pokušaj da svojim rečima objasniš gradivo. Ponavljaj u razmacima i rešavaj zadatke."},
-{id:25,c:"Obrazovanje",q:"Kako da napravim dobar plan učenja?",keywords:"plan učenja raspored",answer:"Podeli gradivo na manje celine. Odredi dnevne ciljeve, ubaci pauze i ostavi vreme za ponavljanje. Teže predmete rasporedi u vreme kada imaš najviše koncentracije."},
-{id:26,c:"Pravo",q:"Šta da proverim pre potpisivanja ugovora o zakupu?",keywords:"stan zakup kirija ugovor",answer:"Proveri identitet zakupodavca, opis stana, iznos kirije i depozita, trajanje zakupa, račune, otkazni rok i uslove vraćanja depozita. Za pravnu sigurnost traži savet stručnjaka."},
-{id:27,c:"Pravo",q:"Šta da uradim ako dobijem kaznu u saobraćaju?",keywords:"kazna saobraćaj policija prekršaj",answer:"Pažljivo pročitaj dokument, proveri opis prekršaja, rokove i pouku o pravnom leku. Sačuvaj dokumentaciju. Ako osporavaš prekršaj, postupi u skladu sa navedenom procedurom i po potrebi se obrati advokatu."},
-{id:28,c:"Svakodnevica",q:"Kako da organizujem svoje vreme?",keywords:"organizacija vreme obaveze",answer:"Zapiši obaveze, odredi prioritete i planiraj dan unapred. Najvažnije zadatke uradi prvo. Ostavi rezervu za neplanirane obaveze."},
-{id:29,c:"Svakodnevica",q:"Kako da rešim problem sa internetom?",keywords:"wifi internet ne radi ruter",answer:"1. Proveri da li problem postoji na više uređaja.\n2. Proveri kablove i lampice na ruteru.\n3. Restartuj ruter.\n4. Poveži se ponovo na Wi-Fi.\n5. Ako problem traje, kontaktiraj provajdera."},
-{id:30,c:"Svakodnevica",q:"Kako da napravim dnevnu rutinu?",keywords:"navike rutina organizacija",answer:"Počni sa tri jednostavne navike: približno isto vreme ustajanja, planiranje najvažnijih obaveza i kratko večernje pripremanje za sledeći dan. Dodaj nove navike postepeno."}
+ {id:1,category:"Telefon",title:"Kako osloboditi memoriju na telefonu?",desc:"Oslobodi prostor i ubrzaj telefon.",answer:"Prvo proveri šta zauzima najviše prostora. Nemoj nasumično brisati sistemske fajlove.",guide:"phone"},
+ {id:2,category:"Telefon",title:"Kako obrisati keš aplikacija?",desc:"Očisti privremene podatke aplikacija.",answer:"Keš čuva privremene podatke. Njegovo brisanje uglavnom ne briše tvoj nalog, ali postupak zavisi od telefona.",guide:"cache"},
+ {id:3,category:"Telefon",title:"Šta uraditi kada se telefon sporo puni?",desc:"Proveri punjač, kabl i priključak.",answer:"Probaj drugi ispravan kabl i adapter. Proveri da li je priključak čist i da li se telefon pregreva. Ne guraj metalne predmete u priključak."},
+ {id:4,category:"Telefon",title:"Kako sačuvati bateriju telefona?",desc:"Podešavanja za duže trajanje baterije.",answer:"Smanji osvetljenje, uključi optimizaciju baterije, proveri aplikacije koje rade u pozadini i koristi Wi-Fi kada je dostupan."},
+ {id:5,category:"Automobili",title:"Kako izračunati potrošnju goriva?",desc:"Izračunaj prosečnu potrošnju na 100 km.",answer:"Formula: potrošeni litri ÷ pređeni kilometri × 100. Na primer, 40 litara na 600 km znači 6,67 l/100 km.",guide:"fuel"},
+ {id:6,category:"Automobili",title:"Šta znači kada se upali lampica motora?",desc:"Razumevanje upozorenja na instrument tabli.",answer:"Lampica motora može ukazivati na različite probleme. Ako treperi ili motor radi nepravilno, bezbedno se zaustavi i potraži servis. Nemoj ignorisati upozorenje."},
+ {id:7,category:"Automobili",title:"Kako proveriti pritisak u gumama?",desc:"Pravilno proveravanje pneumatika.",answer:"Pritisak proveravaj kada su gume hladne. Vrednost koju preporučuje proizvođač nalazi se na nalepnici vozila ili u uputstvu."},
+ {id:8,category:"Automobili",title:"Kako održavati automatski menjač?",desc:"Osnovni saveti za duži vek menjača.",answer:"Prati servisni interval proizvođača, koristi propisano ulje i izbegavaj naglo menjanje režima dok se vozilo kreće."},
+ {id:9,category:"Računari",title:"Kako ubrzati spor računar?",desc:"Nekoliko osnovnih koraka za bolji rad.",answer:"Restartuj računar, proveri programe koji se pokreću sa sistemom, oslobodi prostor na disku i ažuriraj sistem."},
+ {id:10,category:"Računari",title:"Kako napraviti snimak ekrana?",desc:"Screenshot na Windows računaru.",answer:"Pritisni Windows + Shift + S, označi deo ekrana i snimak će biti kopiran u clipboard."},
+ {id:11,category:"Internet",title:"Šta uraditi kada Wi-Fi ne radi?",desc:"Proveri ruter i vezu.",answer:"Restartuj ruter, proveri da li drugi uređaji imaju internet i proveri da li je račun izmiren. Ako problem ostane, kontaktiraj provajdera."},
+ {id:12,category:"Internet",title:"Kako promeniti Wi-Fi lozinku?",desc:"Zaštiti svoju kućnu mrežu.",answer:"Prijavi se na administratorsku stranicu rutera koristeći podatke proizvođača ili provajdera. U Wi-Fi podešavanjima promeni lozinku i sačuvaj izmene."},
+ {id:13,category:"Finansije",title:"Kako napraviti mesečni budžet?",desc:"Organizuj prihode i troškove.",answer:"Zapiši sve prihode, obavezne troškove i promenljive troškove. Odredi iznos za štednju odmah nakon prijema novca."},
+ {id:14,category:"Svakodnevni život",title:"Kako ukloniti neprijatan miris iz frižidera?",desc:"Jednostavno čišćenje frižidera.",answer:"Izvadi namirnice, proveri rokove, operi police blagim sredstvom i dobro osuši unutrašnjost. Proveri i odvod kondenzata."},
+ {id:15,category:"Svakodnevni život",title:"Kako očistiti ekran televizora?",desc:"Bezbedno čišćenje ekrana.",answer:"Isključi televizor. Koristi čistu mikrofiber krpu, bez jakog pritiska. Ne prskaj tečnost direktno na ekran."},
+ {id:16,category:"Posao",title:"Kako napisati dobar CV?",desc:"Predstavi iskustvo i veštine.",answer:"CV treba da sadrži kontakt, radno iskustvo, obrazovanje, veštine i vozačku dozvolu ako je relevantna. Koristi jasne i kratke opise."}
 ];
 
-/* SIGURNO ČUVANJE PODATAKA */
+const categories = ["Sve","Telefon","Automobili","Računari","Internet","Finansije","Svakodnevni život","Posao"];
+let selectedCategory = "Sve";
+let currentQuestion = null;
+let authMode = "signin";
+let currentUser = null;
+let currentRole = "user";
+let localFavorites = JSON.parse(localStorage.getItem("op_favorites") || "[]");
+let visitorId = localStorage.getItem("op_visitor_id");
 
-function readStorage(key, fallback) {
-  try {
-    const value = localStorage.getItem(key);
-    return value === null ? fallback : JSON.parse(value);
-  } catch (error) {
-    return fallback;
-  }
+if (!visitorId) {
+  visitorId = "op-" + crypto.randomUUID();
+  localStorage.setItem("op_visitor_id", visitorId);
 }
 
-let activeCategory = "Sve";
-let current = null;
-let flowState = null;
-let fontSize = Number(readStorage("op_font",16));
-let favorites = readStorage("op_favs",[]);
-let viewedHistory = readStorage("op_history",[]);
-let highContrast = readStorage("op_contrast",false);
-
-if (!Array.isArray(favorites)) favorites = [];
-if (!Array.isArray(viewedHistory)) viewedHistory = [];
-if (!Number.isFinite(fontSize)) fontSize = 16;
-
-function el(id) {
-  return document.getElementById(id);
-}
-
-function saveData() {
-  try {
-    localStorage.setItem("op_favs",JSON.stringify(favorites));
-    localStorage.setItem("op_history",JSON.stringify(viewedHistory));
-  } catch(error) {}
-}
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
-}
-
-function normalize(value) {
-  return String(value).toLocaleLowerCase("sr")
-    .normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-}
-
-/* NAVIGACIJA */
-
-function showOnly(id) {
-  ["home","answerPage","settingsPage","savedPage"].forEach(name => {
-    el(name).classList.add("hidden");
-  });
+function el(id){return document.getElementById(id)}
+function show(id){
+  ["home","detail","savedSection","suggestionSection","adminSection"].forEach(x=>el(x).classList.add("hidden"));
   el(id).classList.remove("hidden");
   window.scrollTo({top:0,behavior:"smooth"});
 }
-
-function goHome() {
-  flowState = null;
-  showOnly("home");
-  renderQuestions();
-}
-
-/* KATEGORIJE I PITANJA */
-
-function renderCategories() {
-  el("categories").innerHTML = categories.map(c =>
-    `<button class="chip ${c===activeCategory?"active":""}"
-      onclick="setCategory('${c}')">${c}</button>`
+function goHome(){show("home");}
+function renderCategories(){
+  el("categories").innerHTML = categories.map(c=>
+    `<button class="category ${selectedCategory===c?"active":""}" onclick="selectCategory('${c.replace(/'/g,"")}')">${c}</button>`
   ).join("");
 }
-
-function setCategory(category) {
-  activeCategory = category;
-  el("search").value = "";
-  el("suggestions").classList.add("hidden");
-  el("listTitle").textContent = category === "Sve" ? "Popularna pitanja" : category;
-  renderCategories();
-  renderQuestions();
+function selectCategory(c){selectedCategory=c;renderCategories();renderQuestions();}
+function renderQuestions(){
+  const q=(el("searchInput").value||"").toLowerCase().trim();
+  const list=questions.filter(x=>
+    (selectedCategory==="Sve"||x.category===selectedCategory) &&
+    (x.title.toLowerCase().includes(q)||x.desc.toLowerCase().includes(q)||x.category.toLowerCase().includes(q))
+  );
+  el("questionList").innerHTML=list.length?list.map(x=>`
+    <article class="card">
+      <div class="tag">${x.category}</div>
+      <h3>${escapeHtml(x.title)}</h3>
+      <p>${escapeHtml(x.desc)}</p>
+      <div class="card-bottom">
+        <button class="btn small" onclick="openQuestion(${x.id})">Otvori odgovor</button>
+        <button class="btn secondary small" onclick="quickFavorite(${x.id})">☆</button>
+      </div>
+    </article>`).join(""):`<p class="muted">Nema rezultata za ovu pretragu.</p>`;
 }
-
-function card(q) {
-  return `
-  <div class="question-card" onclick="openQuestion(${q.id})">
-    <div class="card-category">${escapeHTML(q.c)}</div>
-    <div class="card-title">${escapeHTML(q.q)}</div>
-    <div class="card-bottom">
-      <span>Otvori odgovor →</span>
-      <button class="heart" aria-label="Sačuvaj pitanje"
-        onclick="event.stopPropagation();toggleFavorite(${q.id})">
-        ${favorites.includes(q.id)?"♥":"♡"}
-      </button>
-    </div>
+function escapeHtml(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function openQuestion(id){
+ currentQuestion=questions.find(x=>x.id===id);
+ if(!currentQuestion)return;
+ el("detailCategory").textContent=currentQuestion.category;
+ el("detailTitle").textContent=currentQuestion.title;
+ el("detailAnswer").textContent=currentQuestion.answer;
+ el("guideArea").innerHTML="";
+ el("detailNotice").textContent="";
+ if(currentQuestion.guide)renderGuide(currentQuestion.guide);
+ updateFavoriteButton();
+ show("detail");
+ saveHistory(currentQuestion);
+}
+function renderGuide(type){
+ const area=el("guideArea");
+ if(type==="phone"){
+  area.innerHTML=`
+  <div class="panel">
+   <h3>Koji telefon koristiš?</h3>
+   <div class="row">
+    <button class="btn secondary" onclick="phoneGuide('iPhone')">iPhone</button>
+    <button class="btn secondary" onclick="phoneGuide('Android')">Android</button>
+   </div>
+   <div id="phoneSteps"></div>
   </div>`;
+ }
+ if(type==="cache"){
+  area.innerHTML=`
+  <div class="panel"><h3>Koji telefon koristiš?</h3>
+  <div class="row">
+   <button class="btn secondary" onclick="cacheGuide('iPhone')">iPhone</button>
+   <button class="btn secondary" onclick="cacheGuide('Android')">Android</button>
+  </div><div id="cacheSteps"></div></div>`;
+ }
+ if(type==="fuel"){
+  area.innerHTML=`
+  <div class="panel">
+   <h3>Izračunaj potrošnju svog automobila</h3>
+   <label class="muted">Koliko litara si sipao?</label>
+   <input id="fuelLitres" type="number" min="0" step="0.1" placeholder="Npr. 40">
+   <label class="muted">Koliko kilometara si prešao?</label>
+   <input id="fuelKm" type="number" min="0" step="1" placeholder="Npr. 600">
+   <button class="btn" onclick="calculateFuel()">Izračunaj</button>
+   <p id="fuelResult" class="notice"></p>
+  </div>`;
+ }
 }
-
-function renderQuestions(list) {
-  const data = list || questions.filter(q =>
-    activeCategory === "Sve" || q.c === activeCategory
-  );
-  el("questionList").innerHTML = data.map(card).join("") ||
-    `<div class="empty">Nema pronađenih pitanja.</div>`;
-  el("resultCount").textContent = data.length + " pitanja";
+function phoneGuide(type){
+ const target=el("phoneSteps");
+ if(type==="iPhone"){
+  target.innerHTML=`<h3>Uputstvo za iPhone</h3><ol class="steps">
+   <li>Otvori <b>Settings (Podešavanja)</b>.</li>
+   <li>Izaberi <b>General</b>.</li>
+   <li>Otvori <b>iPhone Storage</b>.</li>
+   <li>Sačekaj da se prikaže šta zauzima prostor.</li>
+   <li>Izaberi aplikaciju koju ne koristiš i razmotri opciju <b>Delete App</b>.</li>
+   <li>Proveri Photos i obriši nepotrebne snimke. Zatim isprazni Recently Deleted ako želiš trajno brisanje.</li>
+  </ol><p class="muted">Pre brisanja fotografija proveri da li imaš rezervnu kopiju.</p>`;
+ }else{
+  target.innerHTML=`<h3>Uputstvo za Android</h3><ol class="steps">
+   <li>Otvori <b>Podešavanja</b>.</li>
+   <li>Izaberi <b>Storage / Skladište</b> ili <b>Battery and device care</b>, u zavisnosti od modela.</li>
+   <li>Proveri koje aplikacije i fajlovi zauzimaju prostor.</li>
+   <li>Uđi u aplikaciju koju ne koristiš i izaberi deinstalaciju ako ti nije potrebna.</li>
+   <li>Fotografije i video-snimke prebaci na bezbednu rezervnu lokaciju pre brisanja.</li>
+  </ol><p class="muted">Nazivi opcija se razlikuju u zavisnosti od proizvođača i verzije Androida.</p>`;
+ }
 }
-
-function searchQuestions() {
-  const value = normalize(el("search").value.trim());
-
-  if (!value) {
-    el("suggestions").classList.add("hidden");
-    renderQuestions();
-    return;
+function cacheGuide(type){
+ const target=el("cacheSteps");
+ if(type==="Android"){
+  target.innerHTML=`<ol class="steps">
+   <li>Otvori Podešavanja → Aplikacije.</li>
+   <li>Izaberi aplikaciju.</li>
+   <li>Otvori Skladište / Storage.</li>
+   <li>Pritisni Obriši keš / Clear cache.</li>
+  </ol><p class="muted">Nemoj birati Clear data ako ne želiš da resetuješ podatke aplikacije.</p>`;
+ }else{
+  target.innerHTML=`<p>iPhone uglavnom nema univerzalno dugme za brisanje keša svih aplikacija.</p>
+  <ol class="steps">
+   <li>Otvori Settings → General → iPhone Storage.</li>
+   <li>Izaberi aplikaciju.</li>
+   <li>Ako postoji opcija za brisanje keša u samoj aplikaciji, koristi je.</li>
+   <li>Za neke aplikacije može biti potrebno brisanje i ponovno instaliranje. Pre toga proveri da li znaš podatke za prijavu.</li>
+  </ol>`;
+ }
+}
+function calculateFuel(){
+ const l=Number(el("fuelLitres").value), km=Number(el("fuelKm").value);
+ if(!(l>0&&km>0)){el("fuelResult").textContent="Unesi ispravne vrednosti.";return}
+ el("fuelResult").textContent=`Prosečna potrošnja je ${(l/km*100).toFixed(2)} litara na 100 km.`;
+}
+function isFavorite(id){return localFavorites.includes(id)}
+function updateFavoriteButton(){
+ const b=el("favoriteButton");
+ if(!currentQuestion)return;
+ b.textContent=isFavorite(currentQuestion.id)?"★ Sačuvano":"☆ Sačuvaj pitanje";
+}
+async function quickFavorite(id){
+ currentQuestion=questions.find(x=>x.id===id);
+ await toggleFavorite();
+}
+async function toggleFavorite(){
+ if(!currentQuestion)return;
+ const id=currentQuestion.id;
+ if(isFavorite(id))localFavorites=localFavorites.filter(x=>x!==id);
+ else localFavorites.push(id);
+ localStorage.setItem("op_favorites",JSON.stringify(localFavorites));
+ updateFavoriteButton();
+ if(currentUser){
+  const payload={user_id:currentUser.id,question:currentQuestion.title};
+  try{
+   if(isFavorite(id)){
+    await db.from("favorites").upsert(payload,{onConflict:"user_id,question"});
+   }else{
+    await db.from("favorites").delete().eq("user_id",currentUser.id).eq("question",currentQuestion.title);
+   }
+  }catch(e){console.log("Favorites sync:",e.message)}
+ }
+}
+async function saveHistory(q){
+ if(!currentUser||!db)return;
+ try{
+  await db.from("history").insert({user_id:currentUser.id,question:q.title});
+ }catch(e){console.log("History:",e.message)}
+}
+function showSaved(){
+ const list=questions.filter(q=>isFavorite(q.id));
+ el("savedList").innerHTML=list.length?list.map(q=>`
+ <article class="card"><div class="tag">${q.category}</div><h3>${escapeHtml(q.title)}</h3>
+ <button class="btn small" onclick="openQuestion(${q.id})">Otvori</button></article>`).join(""):`<p class="muted">Još nemaš sačuvanih pitanja.</p>`;
+ show("savedSection");
+}
+function copyAnswer(){
+ if(!currentQuestion)return;
+ const text=currentQuestion.title+"\n\n"+currentQuestion.answer;
+ navigator.clipboard?.writeText(text).then(()=>el("detailNotice").textContent="Odgovor je kopiran.").catch(()=>el("detailNotice").textContent="Kopiranje nije uspelo.");
+}
+function showSuggestion(){el("suggestionText").value="";el("suggestionNotice").textContent="";show("suggestionSection")}
+function sendSuggestion(){
+ const value=el("suggestionText").value.trim();
+ if(value.length<5){el("suggestionNotice").textContent="Napiši malo detaljniji predlog.";return}
+ const old=JSON.parse(localStorage.getItem("op_suggestions")||"[]");
+ old.push({text:value,date:new Date().toISOString()});
+ localStorage.setItem("op_suggestions",JSON.stringify(old));
+ el("suggestionText").value="";
+ el("suggestionNotice").textContent="Hvala! Predlog je sačuvan na ovom uređaju.";
+}
+function openAuth(){el("authModal").classList.remove("hidden");setAuthMode("signin")}
+function closeAuth(){el("authModal").classList.add("hidden")}
+function setAuthMode(mode){
+ authMode=mode;
+ el("authTitle").textContent=mode==="signup"?"Napravi nalog":"Prijava";
+ el("authSubmit").textContent=mode==="signup"?"Registruj se":"Prijavi se";
+ el("authName").classList.toggle("hidden",mode!=="signup");
+ el("authSwitch").innerHTML=mode==="signup"
+ ?'Već imaš nalog? <a href="#" onclick="setAuthMode(\'signin\');return false">Prijavi se</a>'
+ :'Nemaš nalog? <a href="#" onclick="setAuthMode(\'signup\');return false">Registruj se</a>';
+ el("authNotice").textContent="";
+}
+async function submitAuth(){
+ if(!db){el("authNotice").textContent="Prvo unesi Supabase URL i Publishable key u kod.";return}
+ const email=el("authEmail").value.trim();
+ const password=el("authPassword").value;
+ if(!email||!password){el("authNotice").textContent="Unesi email i lozinku.";return}
+ el("authSubmit").disabled=true;
+ el("authNotice").textContent="Sačekaj...";
+ try{
+  if(authMode==="signup"){
+   const full_name=el("authName").value.trim();
+   const {error}=await db.auth.signUp({email,password,options:{data:{full_name},emailRedirectTo:location.href}});
+   if(error)throw error;
+   el("authNotice").textContent="Registracija je poslata. Proveri email ako je potvrda uključena.";
+  }else{
+   const {error}=await db.auth.signInWithPassword({email,password});
+   if(error)throw error;
+   closeAuth();
+   await refreshUser();
   }
-
-  const found = questions.filter(q =>
-    normalize(q.q+" "+q.keywords+" "+q.c).includes(value)
-  );
-
-  renderQuestions(found);
-
-  el("suggestions").innerHTML = found.slice(0,7).map(q =>
-    `<button class="suggestion" onclick="openQuestion(${q.id})">${escapeHTML(q.q)} →</button>`
-  ).join("");
-
-  el("suggestions").classList.toggle("hidden",found.length===0);
-  el("listTitle").textContent = "Rezultati pretrage";
+ }catch(e){el("authNotice").textContent=e.message}
+ finally{el("authSubmit").disabled=false}
+}
+async function resetPassword(){
+ if(!db){el("authNotice").textContent="Prvo podesi Supabase.";return}
+ const email=el("authEmail").value.trim();
+ if(!email){el("authNotice").textContent="Prvo unesi email adresu.";return}
+ const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.href});
+ el("authNotice").textContent=error?error.message:"Link za promenu lozinke je poslat ako nalog postoji.";
+}
+async function logout(){
+ if(db)await db.auth.signOut();
+ currentUser=null;currentRole="user";updateAccount();
+ goHome();
+}
+function updateAccount(){
+ const b=el("accountButton");
+ if(currentUser){
+  b.textContent="Moj nalog";
+  b.onclick=showAccount;
+ }else{
+  b.textContent="Prijava";
+  b.onclick=openAuth;
+ }
+}
+async function showAccount(){
+ if(!currentUser)return;
+ const choice=confirm("Pritisni OK za odjavu. Pritisni Cancel da ostaneš prijavljen.");
+ if(choice)await logout();
+}
+async function refreshUser(){
+ if(!db)return;
+ const {data:{user}}=await db.auth.getUser();
+ currentUser=user;
+ currentRole="user";
+ if(user){
+  const {data}=await db.from("profiles").select("role").eq("id",user.id).maybeSingle();
+  if(data?.role)currentRole=data.role;
+ }
+ updateAccount();
+ addAdminButton();
+}
+function addAdminButton(){
+ const existing=el("adminNav");
+ if(existing)existing.remove();
+ if(currentRole==="admin"){
+  const b=document.createElement("button");
+  b.id="adminNav";b.className="btn secondary small";
+  b.textContent="Admin";
+  b.onclick=()=>{show("adminSection");loadAdmin()};
+  document.querySelector(".header-actions").appendChild(b);
+ }
+}
+async function loadAdmin(){
+ if(!db||currentRole!=="admin")return;
+ el("adminNotice").textContent="Učitavanje...";
+ const {data,error}=await db.rpc("admin_dashboard_stats");
+ if(error){el("adminNotice").textContent="Greška: "+error.message;return}
+ el("statsGrid").innerHTML=`
+  <div class="stat"><span class="muted">Registrovani nalozi</span><strong>${data.registered_users??0}</strong></div>
+  <div class="stat"><span class="muted">Ukupne posete</span><strong>${data.total_visits??0}</strong></div>
+  <div class="stat"><span class="muted">Aktivni posetioci</span><strong>${data.online_visitors??0}</strong></div>
+  <div class="stat"><span class="muted">Unosi istorije</span><strong>${data.history_entries??0}</strong></div>`;
+ el("adminNotice").textContent="Statistika je osvežena.";
+}
+async function trackSite(){
+ if(!db)return;
+ try{
+  await db.rpc("record_site_visit",{p_visitor_id:visitorId});
+  await db.rpc("track_presence",{p_visitor_id:visitorId});
+ }catch(e){console.log("Site tracking:",e.message)}
+}
+async function updatePresence(){
+ if(db){
+  try{await db.rpc("track_presence",{p_visitor_id:visitorId})}
+  catch(e){console.log(e.message)}
+ }
 }
 
-/* OTVARANJE ODGOVORA */
+renderCategories();
+renderQuestions();
 
-function openQuestion(id) {
-  current = questions.find(q => q.id === id);
-  if (!current) return;
-
-  el("search").value = "";
-  el("suggestions").classList.add("hidden");
-  el("answerCategory").textContent = current.c;
-  el("answerTitle").textContent = current.q;
-
-  viewedHistory = [id,...viewedHistory.filter(x => x !== id)].slice(0,20);
-  saveData();
-
-  showOnly("answerPage");
-  el("answerArea").innerHTML = "";
-
-  if (current.flow === "phone") startPhone();
-  else if (current.flow === "fuel") startFuel();
-  else showStaticAnswer();
-
-  updateFavoriteButton();
+if(db){
+ refreshUser();
+ trackSite();
+ setInterval(updatePresence,60000);
+ db.auth.onAuthStateChange(()=>{refreshUser()});
+}else{
+ console.warn("Unesi Supabase Project URL i Publishable key.");
 }
-
-function showStaticAnswer() {
-  const answer = current.answer || current.intro || "Odgovor trenutno nije dostupan.";
-  el("answerArea").innerHTML = `
-    <div class="answer-content">
-      <div class="step-label">ODGOVOR</div>
-      <p>${escapeHTML(answer)}</p>
-    </div>`;
-}
-
-/* TELEFON – INTERAKTIVNI VODIČ */
-
-const phoneOptions = {
-  iphone: [
-    {label:"Fotografije i video-snimci",value:"iphotos"},
-    {label:"Aplikacije koje ne koristim",value:"iapps"},
-    {label:"Fajlovi i preuzimanja",value:"ifiles"},
-    {label:"Ne znam šta zauzima prostor",value:"istorage"}
-  ],
-  android: [
-    {label:"Fotografije i video-snimci",value:"aphotos"},
-    {label:"Aplikacije koje ne koristim",value:"aapps"},
-    {label:"Keš i privremeni fajlovi",value:"acache"},
-    {label:"Ne znam šta zauzima prostor",value:"astorage"}
-  ]
-};
-
-const phoneAnswers = {
-  iphotos:{
-    title:"Oslobađanje prostora na iPhone-u – fotografije",
-    steps:[
-      "Otvori aplikaciju Podešavanja.",
-      "Izaberi Opšte, pa iPhone skladište. Tu možeš da vidiš koliko prostora zauzimaju aplikacije i podaci.",
-      "Otvori aplikaciju Fotografije i pregledaj velike video-snimke i fotografije koje ti nisu potrebne.",
-      "Pre brisanja važnih fotografija proveri da li imaš završenu rezervnu kopiju.",
-      "Obrisane fotografije se nalaze u albumu Nedavno obrisano. Proveri ih pre trajnog brisanja."
-    ],
-    warning:"Ako koristiš iCloud fotografije, brisanje fotografije može da je ukloni i sa drugih uređaja koji su sinhronizovani."
-  },
-  iapps:{
-    title:"Oslobađanje prostora na iPhone-u – aplikacije",
-    steps:[
-      "Otvori Podešavanja.",
-      "Izaberi Opšte → iPhone skladište.",
-      "Sačekaj da se prikaže spisak aplikacija i koliko prostora zauzimaju.",
-      "Izaberi aplikaciju koju retko koristiš.",
-      "Rastereti aplikaciju ako želiš da ukloniš samu aplikaciju, ali zadržiš njene dokumente i podatke.",
-      "Izaberi Obriši aplikaciju ako želiš da ukloniš i aplikaciju i njene podatke."
-    ],
-    warning:"Pre brisanja proveri da li aplikacija čuva važne podatke koji nisu sinhronizovani."
-  },
-  ifiles:{
-    title:"Oslobađanje prostora na iPhone-u – fajlovi",
-    steps:[
-      "Otvori aplikaciju Datoteke.",
-      "Izaberi Na mom iPhone-u i proveri fascikle.",
-      "Otvori Preuzimanja i pregledaj fajlove.",
-      "Obriši samo ono što ti više nije potrebno.",
-      "Proveri i velike priloge u aplikacijama za poruke."
-    ],
-    warning:"Nemoj brisati dokumente za koje nisi siguran čemu služe."
-  },
-  istorage:{
-    title:"Kako da pronađeš šta zauzima prostor na iPhone-u",
-    steps:[
-      "Otvori Podešavanja.",
-      "Izaberi Opšte → iPhone skladište.",
-      "Sačekaj da se učita pregled zauzeća memorije.",
-      "Pogledaj koje aplikacije zauzimaju najviše prostora.",
-      "Dodirni aplikaciju da vidiš koje mogućnosti za oslobađanje prostora nudi."
-    ],
-    warning:"iPhone nema jedno univerzalno dugme za brisanje keša svih aplikacija."
-  },
-  aphotos:{
-    title:"Oslobađanje prostora na Android-u – fotografije",
-    steps:[
-      "Otvori Galeriju ili Google Photos.",
-      "Pregledaj velike video-snimke i fotografije koje ti nisu potrebne.",
-      "Proveri da li su važne fotografije sačuvane u rezervnoj kopiji.",
-      "Obriši nepotrebne fajlove.",
-      "Proveri fasciklu Nedavno obrisano ili Korpa ako želiš da oslobodiš prostor trajno."
-    ],
-    warning:"Proveri da li je rezervna kopija završena pre brisanja važnih fotografija."
-  },
-  aapps:{
-    title:"Oslobađanje prostora na Android-u – aplikacije",
-    steps:[
-      "Otvori Podešavanja.",
-      "Izaberi Aplikacije ili Upravljanje aplikacijama.",
-      "Pronađi aplikaciju koju ne koristiš.",
-      "Otvori njene informacije i izaberi Deinstaliraj.",
-      "Ponovi postupak samo za aplikacije koje ti nisu potrebne."
-    ],
-    warning:"Nazivi menija se razlikuju u zavisnosti od proizvođača telefona."
-  },
-  acache:{
-    title:"Brisanje keša na Android-u",
-    steps:[
-      "Otvori Podešavanja.",
-      "Izaberi Aplikacije.",
-      "Pronađi aplikaciju koja zauzima mnogo prostora.",
-      "Otvori Skladište ili Memorija.",
-      "Izaberi Obriši keš ako je opcija dostupna."
-    ],
-    warning:"Ne pritiskaj Obriši podatke ako ne želiš da resetuješ aplikaciju ili izgubiš lokalne podatke i prijavu."
-  },
-  astorage:{
-    title:"Kako da pronađeš šta zauzima prostor na Android-u",
-    steps:[
-      "Otvori Podešavanja.",
-      "Pronađi opciju Skladište ili Održavanje uređaja.",
-      "Pogledaj koliko prostora zauzimaju fotografije, aplikacije, video-snimci i ostali fajlovi.",
-      "Otvori kategoriju koja zauzima najviše prostora.",
-      "Pregledaj ponuđene mogućnosti za oslobađanje memorije."
-    ],
-    warning:"Nemoj nasumično brisati sistemske fajlove ili podatke aplikacija."
-  }
-};
-
-function startPhone() {
-  flowState = {stage:"device",device:null,choice:null};
-  renderPhone();
-}
-
-function renderPhone() {
-  let html = "";
-  let progress = 33;
-
-  if (flowState.stage === "device") {
-    html = `
-      <div class="step-box">
-        <div class="step-label">KORAK 1 OD 3</div>
-        <h3>Koji telefon koristiš?</h3>
-        <p class="muted">Izaberi uređaj da dobiješ odgovarajuća uputstva.</p>
-        <div class="options">
-          <button class="option" onclick="choosePhone('iphone')"> iPhone →</button>
-          <button class="option" onclick="choosePhone('android')">Android →</button>
-        </div>
-      </div>`;
-  } else if (flowState.stage === "choice") {
-    progress = 66;
-    html = `
-      <div class="step-box">
-        <div class="step-label">KORAK 2 OD 3</div>
-        <h3>Šta želiš da oslobodiš?</h3>
-        <p class="muted">Odaberi ono što ti najviše odgovara.</p>
-        <div class="options">
-          ${phoneOptions[flowState.device].map(o =>
-            `<button class="option" onclick="choosePhoneTask('${o.value}')">${o.label} →</button>`
-          ).join("")}
-        </div>
-      </div>`;
-  } else {
-    progress = 100;
-    const data = phoneAnswers[flowState.choice];
-    html = `
-      <div class="step-box">
-        <div class="step-label">TVOJE UPUTSTVO</div>
-        <h3>${data.title}</h3>
-        <ol>${data.steps.map(s=>`<li style="margin:12px 0">${escapeHTML(s)}</li>`).join("")}</ol>
-        <div class="notice">${escapeHTML(data.warning)}</div>
-        <button class="primary" onclick="startPhone()">Počni ponovo</button>
-      </div>`;
-  }
-
-  el("answerArea").innerHTML = `
-    <div class="progress"><div style="width:${progress}%"></div></div>
-    ${html}
-    <div class="actions">
-      <button class="secondary" onclick="phoneBack()">← Nazad</button>
-    </div>`;
-}
-
-function choosePhone(device) {
-  flowState.device = device;
-  flowState.stage = "choice";
-  renderPhone();
-}
-
-function choosePhoneTask(task) {
-  flowState.choice = task;
-  flowState.stage = "result";
-  renderPhone();
-}
-
-function phoneBack() {
-  if (flowState.stage === "result") flowState.stage = "choice";
-  else if (flowState.stage === "choice") flowState.stage = "device";
-  else return goHome();
-  renderPhone();
-}
-
-/* AUTOMOBIL – INTERAKTIVNI VODIČ */
-
-const fuelQuestions = [
-  {key:"model",q:"Koja je marka i model automobila?",hint:"Na primer: Toyota Corolla, Fiat 500L, Golf 7"},
-  {key:"year",q:"Koje je godište automobila?",hint:"Na primer: 2018"},
-  {key:"engine",q:"Koji motor ima?",hint:"Na primer: 1.6 benzin, 1.9 dizel, 1.8 hibrid"},
-  {key:"driving",q:"Gde najčešće voziš?",options:["Uglavnom grad","Uglavnom otvoren put","Kombinovano"]},
-  {key:"consumption",q:"Kolika je trenutna potrošnja, ako znaš?",options:["Ne znam","Do 5 l/100 km","5–7 l/100 km","7–9 l/100 km","Više od 9 l/100 km"]}
-];
-
-function startFuel() {
-  flowState = {stage:0,answers:{}};
-  renderFuel();
-}
-
-function renderFuel() {
-  const index = flowState.stage;
-
-  if (index >= fuelQuestions.length) {
-    fuelResult();
-    return;
-  }
-
-  const q = fuelQuestions[index];
-  let control = "";
-
-  if (q.options) {
-    control = `<div class="options">${q.options.map((o,i)=>
-      `<button class="option" onclick="fuelChoose(${i})">${o} →</button>`
-    ).join("")}</div>`;
-  } else {
-    control = `
-      <input class="input-field" id="fuelInput" placeholder="${q.hint}"
-        onkeydown="if(event.key==='Enter')fuelNext()">
-      <button class="primary" onclick="fuelNext()">Dalje →</button>`;
-  }
-
-  el("answerArea").innerHTML = `
-    <div class="progress"><div style="width:${index/fuelQuestions.length*100}%"></div></div>
-    <div class="step-box">
-      <div class="step-label">PITANJE ${index+1} OD ${fuelQuestions.length}</div>
-      <h3>${q.q}</h3>
-      ${control}
-    </div>
-    <button class="secondary" onclick="fuelBack()">← Nazad</button>`;
-}
-
-function fuelChoose(optionIndex) {
-  const q = fuelQuestions[flowState.stage];
-  flowState.answers[q.key] = q.options[optionIndex];
-  flowState.stage++;
-  renderFuel();
-}
-
-function fuelNext() {
-  const input = el("fuelInput");
-  const value = input.value.trim();
-
-  if (!value) {
-    alert("Unesi odgovor pre nastavka.");
-    return;
-  }
-
-  const q = fuelQuestions[flowState.stage];
-  flowState.answers[q.key] = value;
-  flowState.stage++;
-  renderFuel();
-}
-
-function fuelBack() {
-  if (flowState.stage === 0) return goHome();
-  flowState.stage--;
-  renderFuel();
-}
-
-function fuelResult() {
-  const a = flowState.answers;
-
-  el("answerArea").innerHTML = `
-    <div class="progress"><div style="width:100%"></div></div>
-    <div class="step-box">
-      <div class="step-label">PODACI O TVOM AUTOMOBILU</div>
-      <h3>Pregled unetih podataka</h3>
-      <p><b>Vozilo:</b> ${escapeHTML(a.model)}</p>
-      <p><b>Godište:</b> ${escapeHTML(a.year)}</p>
-      <p><b>Motor:</b> ${escapeHTML(a.engine)}</p>
-      <p><b>Način vožnje:</b> ${escapeHTML(a.driving)}</p>
-      <p><b>Trenutna potrošnja:</b> ${escapeHTML(a.consumption)}</p>
-      <h3>Kako se računa stvarna potrošnja?</h3>
-      <p>Najpouzdaniji jednostavan način je da napuniš rezervoar, zabeležiš kilometražu, voziš uobičajeno, a zatim ponovo napuniš rezervoar.</p>
-      <p>Formula je: litri sipanog goriva ÷ pređeni kilometri × 100.</p>
-      <div class="notice">Ovo su podaci koje si uneo. Sajt još ne proverava automatski fabričku potrošnju za tvoju verziju motora.</div>
-      <button class="primary" onclick="startFuel()">Unesi ponovo</button>
-    </div>`;
-}
-
-/* OMILJENA PITANJA I ISTORIJA */
-
-function toggleFavorite(id) {
-  favorites = favorites.includes(id)
-    ? favorites.filter(x=>x!==id)
-    : [...favorites,id];
-
-  saveData();
-  renderQuestions();
-
-  if (current && current.id === id) updateFavoriteButton();
-
-  if (!el("savedPage").classList.contains("hidden")) {
-    const title = el("savedTitle").textContent;
-    showSaved(title,title==="Istorija pregledanja"?viewedHistory:favorites);
-  }
-}
-
-function toggleCurrentFavorite() {
-  if (current) toggleFavorite(current.id);
-}
-
-function updateFavoriteButton() {
-  if (!current) return;
-  el("favoriteButton").textContent =
-    favorites.includes(current.id) ? "♥ Sačuvano" : "♡ Sačuvaj";
-}
-
-function showFavorites() {
-  showSaved("Omiljena pitanja",favorites);
-}
-
-function showHistory() {
-  showSaved("Istorija pregledanja",viewedHistory);
-}
-
-function showSaved(title,ids) {
-  showOnly("savedPage");
-  el("savedTitle").textContent = title;
-
-  const list = ids.map(id=>questions.find(q=>q.id===id)).filter(Boolean);
-  el("savedList").innerHTML = list.map(card).join("") ||
-    `<div class="empty">Ovde još nema pitanja.</div>`;
-}
-
-/* PODEŠAVANJA */
-
-function showSettings() {
-  showOnly("settingsPage");
-  updateFont();
-  updateContrastButton();
-}
-
-function changeFont(amount) {
-  fontSize = Math.max(13,Math.min(25,fontSize+amount));
-  localStorage.setItem("op_font",JSON.stringify(fontSize));
-  updateFont();
-}
-
-function updateFont() {
-  document.documentElement.style.setProperty("--font",fontSize+"px");
-  el("fontValue").textContent = fontSize+" px";
-}
-
-function toggleContrast() {
-  highContrast = !highContrast;
-  localStorage.setItem("op_contrast",JSON.stringify(highContrast));
-  applyContrast();
-  updateContrastButton();
-}
-
-function applyContrast() {
-  document.body.style.setProperty("--border",highContrast?"#71839b":"#293b53");
-  document.body.style.setProperty("--muted",highContrast?"#d1d9e5":"#a6b2c3");
-}
-
-function updateContrastButton() {
-  el("contrastButton").textContent = highContrast?"Uključen":"Isključen";
-}
-
-function resetSettings() {
-  fontSize = 16;
-  highContrast = false;
-  localStorage.setItem("op_font",JSON.stringify(fontSize));
-  localStorage.setItem("op_contrast",JSON.stringify(false));
-  updateFont();
-  applyContrast();
-  updateContrastButton();
-}
-
-/* DELJENJE I PREDLOZI */
-
-function shareCurrent() {
-  if (!current) return;
-
-  const text = current.q+"\n\n"+(current.answer||current.intro||"ODGOVOR+");
-
-  if (navigator.share) {
-    navigator.share({title:"ODGOVOR+",text}).catch(()=>{});
-  } else if (navigator.clipboard) {
-    navigator.clipboard.writeText(text)
-      .then(()=>alert("Tekst je kopiran."))
-      .catch(()=>alert(text));
-  } else {
-    alert(text);
-  }
-}
-
-function sendProposal() {
-  const value = el("proposal").value.trim();
-
-  if (!value) {
-    alert("Napiši pitanje.");
-    return;
-  }
-
-  const proposals = readStorage("op_proposals",[]);
-  if (!Array.isArray(proposals)) proposals = [];
-
-  proposals.push({
-    question:value,
-    date:new Date().toISOString()
-  });
-
-  try {
-    localStorage.setItem("op_proposals",JSON.stringify(proposals));
-    el("proposal").value = "";
-    alert("Hvala! Predlog je sačuvan na ovom uređaju.");
-  } catch(error) {
-    alert("Predlog nije mogao da se sačuva.");
-  }
-}
-
-/* POKRETANJE */
-
-function initializeSite() {
-  renderCategories();
-  renderQuestions();
-  updateFont();
-  applyContrast();
-  updateContrastButton();
-
-  el("search").addEventListener("input",searchQuestions);
-
-  document.addEventListener("click",function(event) {
-    if (!event.target.closest(".search-wrap")) {
-      el("suggestions").classList.add("hidden");
-    }
-  });
-}
-
-initializeSite();
 </script>
 </body>
 </html>
